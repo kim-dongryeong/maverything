@@ -350,4 +350,8 @@ Please do not paste private path logs unless you have reviewed them first.
 
 ## License
 
-Maverything is free to download and use.
+Use of Maverything is governed by its [End User License Agreement](EULA.md). The app
+bundles third-party components listed in the [Third-Party Notices](THIRD-PARTY-NOTICES.md);
+you can also open both from the app's **Help** menu and the bottom of **Settings**.
+
+Maverything's source code is not public.

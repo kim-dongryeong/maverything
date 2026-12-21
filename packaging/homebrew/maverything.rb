@@ -1,15 +1,15 @@
 # ============================================================================
-# Backed by the v1.1.4 GitHub release: Maverything-1.1.4.dmg is Developer ID
+# Backed by the v1.1.5 GitHub release: Maverything-1.1.5.dmg is Developer ID
 # signed, Apple-notarized, and stapled, so this cask installs cleanly (no
-# --no-quarantine needed). Version, sha256, and url below all point at v1.1.4.
+# --no-quarantine needed). Version, sha256, and url below all point at v1.1.5.
 #
 # Not yet submitted to the official homebrew/cask tap — usable from a personal
 # tap today. On each release bump `version` + `sha256`
 # (shasum -a 256 dist/Maverything-<version>.dmg); the url template follows.
 # ============================================================================
 cask "maverything" do
-  version "1.1.4"
-  sha256 "40bc4ef69ac22f59e3d809ecdcd5af4fda809bef77e02a2780c9e7ee517fc435"
+  version "1.1.5"
+  sha256 "6fa10b0a7dd07c99ad0a3471ba76880568d45b4adf5d17fcb90242e3b2776328"
 
   url "https://github.com/kim-dongryeong/maverything/releases/download/v#{version}/Maverything-#{version}.dmg"
   name "Maverything"
@@ -33,6 +33,6 @@ cask "maverything" do
   ]
 
   # Caveat note:
-  # - v1.1.4 is notarized, so it launches without a Gatekeeper prompt — no
+  # - v1.1.5 is notarized, so it launches without a Gatekeeper prompt — no
   #   right-click -> Open and no --no-quarantine required.
 end

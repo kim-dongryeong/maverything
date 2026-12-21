@@ -3,12 +3,12 @@
     <channel>
         <title>Maverything</title>
         <item>
-            <title>1.1.6</title>
-            <pubDate>Tue, 22 Dec 2026 00:30:37 +0900</pubDate>
-            <sparkle:version>13</sparkle:version>
-            <sparkle:shortVersionString>1.1.6</sparkle:shortVersionString>
+            <title>1.1.7</title>
+            <pubDate>Tue, 22 Dec 2026 01:21:54 +0900</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.1.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/kim-dongryeong/maverything/releases/download/v1.1.6/Maverything-1.1.6.dmg" length="5475967" type="application/octet-stream" sparkle:edSignature="4o6WQQwzetKaP5O1gfHcSjcl2K6ahDAsEO3UnAu29PvM+boN6JGspEprUqk0mbo8JE8OAsEvudHG1almx9akDw=="/>
+            <enclosure url="https://github.com/kim-dongryeong/maverything/releases/download/v1.1.7/Maverything-1.1.7.dmg" length="5476888" type="application/octet-stream" sparkle:edSignature="FbKZKA9wu7XUbSJbrlLM9gi6zcGU3Wjvt6F3pD5qU87kveTGg4pGMTLGKG4HeFaYWqHCSR3n5sS37N7ULG7BDg=="/>
         </item>
     </channel>
 </rss>

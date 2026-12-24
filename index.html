@@ -1,0 +1,110 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maverything: find any file on your Mac as you type</title>
+<meta name="description" content="Free file search for Mac. Type part of a file name and see it instantly. Works like Everything on Windows.">
+<meta property="og:title" content="Maverything: find any file on your Mac as you type">
+<meta property="og:description" content="Free file search for Mac. Type part of a file name and see it instantly.">
+<meta property="og:image" content="https://kimdongryeong.kr/maverything/docs/img/maverything-main.png">
+<link rel="canonical" href="https://kimdongryeong.kr/maverything/">
+<link rel="icon" href="docs/img/AppIcon.svg">
+<style>
+:root{--bg:#fff;--fg:#14211c;--mut:#54635c;--line:#dfe7e3;--soft:#f3f8f5;--acc:#0a7a55;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--fg:#e9f1ed;--mut:#a3b3ab;--line:#28332e;--soft:#18211d;--acc:#34d399;--on:#06251a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,footer{max-width:960px;margin:auto;padding:0 20px}
+header{text-align:center;padding:56px 0 36px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 12px;text-wrap:balance}
+h2{font-size:27px;letter-spacing:-.01em;margin:64px 0 18px}
+h3{margin:0 0 4px;font-size:18px}
+p{margin:0 0 14px}.mut{color:var(--mut)}
+.lead{font-size:20px;color:var(--mut);max-width:620px;margin:0 auto 26px}
+.btn{display:inline-block;background:var(--acc);color:var(--on);font-weight:650;font-size:20px;padding:15px 34px;border-radius:12px;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.under{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.trust{max-width:640px;margin:22px auto 0;padding:14px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:16px}
+.demo{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 14px 44px rgba(0,30,20,.22)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.ex{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:12px 22px;align-items:baseline;margin:0}
+.ex dt{font-weight:600}.ex dd{margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{text-align:center;font-size:15px;color:var(--mut)}
+a{color:var(--acc)}ol{padding-left:22px}
+footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:44px;font-size:15px}
+footer a{margin-right:18px}
+@media(max-width:520px){.ex{grid-template-columns:1fr;gap:2px}.ex dd{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="docs/img/AppIcon.svg" width="88" height="88" alt="">
+  <h1>Find any file on your Mac as you type</h1>
+  <p class="lead">Type any part of a file name and it shows up right away. If you miss Everything from Windows, this is for you.</p>
+  <a class="btn" id="dl" href="https://github.com/kim-dongryeong/maverything/releases/latest">Download for Mac</a>
+  <p class="under"><span id="ver"></span>Free. macOS 14 or later, Apple Silicon and Intel.</p>
+  <p class="trust"><strong>Notarized by Apple.</strong> Your list of files stays on your Mac and is never sent anywhere.</p>
+</header>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/maverything-main.png">
+  <img class="demo" src="docs/img/maverything-demo.gif" width="1200" height="664" alt="Typing invoice, then invoice 2026, narrows 779,332 files down to 16 results">
+</picture>
+<p class="under" style="text-align:center">Recorded with sample files on a Mac with about 780,000 files indexed. The number at the bottom right is the real search time.</p>
+
+<h2>Just type what you remember</h2>
+<dl class="ex">
+  <dt>invoice</dt><dd>Every file and folder with “invoice” in its name</dd>
+  <dt>invoice 2026</dt><dd>Only the ones that also have “2026”. The order doesn’t matter.</dd>
+  <dt>sunset jpg</dt><dd>Your sunset photos</dd>
+</dl>
+<p class="mut" style="margin-top:18px">Click Images, Documents or Video to narrow it down, or click a column to sort by date or size. There is nothing to memorize.</p>
+
+<h2>What makes it different</h2>
+<div class="cols">
+  <div><h3>It looks everywhere</h3><p class="mut">Hidden files, system folders and external drives are included. Spotlight leaves many of these out.</p></div>
+  <div><h3>It stays up to date</h3><p class="mut">New, renamed and deleted files show up on their own.</p></div>
+  <div><h3>It’s one shortcut away</h3><p class="mut">Press Option-Space from any app. Press Space on a result to preview it.</p></div>
+</div>
+
+<h2>Pick the view you like</h2>
+<div class="shots">
+  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-search.png" alt="Table view with search results"><figcaption>Table</figcaption></figure>
+  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-grid.png" alt="Grid view with photo thumbnails"><figcaption>Icon grid</figcaption></figure>
+  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-preview.png" alt="Results next to a photo preview"><figcaption>Preview</figcaption></figure>
+  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-compact.png" alt="Compact list of results"><figcaption>Compact</figcaption></figure>
+</div>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Open the downloaded file and double-click Maverything to install it.</li>
+  <li>Allow <strong>Full Disk Access</strong> when it asks. macOS needs this before any app can see all your files. Without it, some files will be missing from the results.</li>
+  <li>Wait for the first scan. It usually takes under a minute, and after that the app opens ready to search.</li>
+</ol>
+
+<h2>Is it safe to give it Full Disk Access?</h2>
+<p>That’s a fair question to ask of any app. Maverything has no accounts, ads or tracking. It goes online only to check for updates. The app is checked and notarized by Apple. Its source code is not public.</p>
+</main>
+<footer>
+  <a href="https://github.com/kim-dongryeong/maverything#readme">Full guide and technical details</a>
+  <a href="https://github.com/kim-dongryeong/maverything/releases">Release notes</a>
+  <a href="https://github.com/kim-dongryeong/maverything/issues">Report a problem</a>
+  <a href="EULA.html">License</a>
+</footer>
+<script>
+// The update feed always lists the newest version, so the button never goes stale.
+fetch("appcast.xml").then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  const x=new DOMParser().parseFromString(t,"text/xml"),e=x.querySelector("enclosure"),u=e&&e.getAttribute("url");
+  if(!u||!u.startsWith("https://github.com/kim-dongryeong/maverything/releases/download/"))return;
+  document.getElementById("dl").href=u;
+  document.getElementById("ver").textContent="Version "+x.querySelector("item > title").textContent+". ";
+}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -4,26 +4,108 @@
   <img src="docs/img/AppIcon.svg" alt="Maverything app icon" width="96" height="96">
 </p>
 
-<h3 align="center">Everything-style instant file search for macOS.</h3>
+<h3 align="center">Find any file on your Mac as you type.</h3>
 
 <p align="center">
-  Search every file name on your Mac as you type, including hidden files, system files,
-  external volumes, and folders Spotlight does not try to expose.
+  Type any part of a file name and it shows up right away.<br>
+  If you miss Everything from Windows, this is for you.
 </p>
 
 <p align="center">
-  <a href="https://github.com/kim-dongryeong/maverything/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/kim-dongryeong/maverything?display_name=tag&sort=semver"></a>
-  <img alt="Free" src="https://img.shields.io/badge/price-free-0C6E5F">
-  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-111827">
+  <a href="https://github.com/kim-dongryeong/maverything/releases/latest"><img src="docs/img/download-button.svg" alt="Download for Mac" width="260" height="60"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kim-dongryeong/maverything/releases/latest"><b>Download the latest DMG</b></a>
-  ·
-  <a href="https://github.com/kim-dongryeong/maverything/releases">Release notes</a>
+  Free. macOS 14 or later, Apple Silicon and Intel. · <a href="https://github.com/kim-dongryeong/maverything/releases">Release notes</a>
 </p>
 
-![Maverything layout tour](docs/img/maverything-demo.gif)
+<p align="center">
+  <b>Notarized by Apple.</b> Your list of files stays on your Mac and is never sent anywhere.
+</p>
+
+![Typing "invoice 2026" narrows 779,332 files down to 16 results](docs/img/maverything-demo.gif)
+
+<p align="center"><sub>Recorded with sample files on a Mac with about 780,000 files indexed. The number at the bottom right is the real search time.</sub></p>
+
+## Just Type What You Remember
+
+| Type this | What you see |
+|---|---|
+| `invoice` | every file and folder with "invoice" in its name |
+| `invoice 2026` | only the ones that also have "2026" (the order doesn't matter) |
+| `sunset jpg` | your sunset photos |
+
+Click **Images**, **Documents** or **Video** to narrow it down, or click a column to sort by date or size. There is nothing to memorize.
+
+It includes hidden files, system folders and external drives, many of which Spotlight leaves out. New, renamed and deleted files show up on their own. Press `Option-Space` to open it from any app.
+
+## Screenshots
+
+| Table search | Icon grid |
+|---|---|
+| ![Table layout with a live search query](docs/img/maverything-search.png) | ![Icon grid layout](docs/img/maverything-grid.png) |
+
+| Compact bar | Two-pane preview |
+|---|---|
+| ![Compact result list](docs/img/maverything-compact.png) | ![Two-pane preview layout](docs/img/maverything-preview.png) |
+
+## Install
+
+### Option 1: Download the DMG
+
+Download the newest build from:
+
+```text
+https://github.com/kim-dongryeong/maverything/releases/latest
+```
+
+Open the DMG, then either double-click **Maverything** and choose **Install and Open**, or drag it onto **Applications**.
+
+If an older version is installed, Maverything offers to replace it. Releases are signed with a Developer ID and notarized by Apple.
+
+### Option 2: Homebrew (personal tap)
+
+A cask definition is kept in [`packaging/homebrew/maverything.rb`](packaging/homebrew/maverything.rb).
+
+## First Run: Full Disk Access
+
+To search your whole Mac, Maverything needs **Full Disk Access**.
+
+Without it, macOS restricts what a third-party app can read, so Maverything will still work but results will be incomplete. On first launch, the app opens an onboarding sheet that points to:
+
+```text
+System Settings > Privacy & Security > Full Disk Access
+```
+
+Enable Maverything there, then reindex.
+
+Maverything is intentionally **not sandboxed** because whole-disk indexing and unrestricted file reveal/open workflows are incompatible with the App Sandbox.
+
+## Privacy and Security
+
+Maverything asks for Full Disk Access, so the trust bar should be high:
+
+- no telemetry
+- no analytics SDK
+- no cloud sync
+- no network calls for your index
+- no file contents stored for normal name search
+- update checks only fetch the signed update feed (`appcast.xml`) from this repository
+- diagnostics are off by default
+
+The index stays on your machine:
+
+```text
+~/Library/Application Support/Maverything/
+```
+
+If diagnostics are enabled, logs go to:
+
+```text
+~/Library/Logs/Maverything/maverything-diag.log
+```
+
+Diagnostics can include local paths, so they are opt-in only.
 
 ## Why Maverything Exists
 
@@ -41,16 +123,6 @@ Maverything is the macOS-native attempt at the Everything mental model:
 
 The angle is not "another Spotlight UI." The angle is: if the file exists and your Mac lets an app see it, Maverything tries to make it searchable immediately.
 
-## Screenshots
-
-| Table search | Icon grid |
-|---|---|
-| ![Table layout with a live search query](docs/img/maverything-search.png) | ![Icon grid layout](docs/img/maverything-grid.png) |
-
-| Compact bar | Two-pane preview |
-|---|---|
-| ![Compact result list](docs/img/maverything-compact.png) | ![Two-pane preview layout](docs/img/maverything-preview.png) |
-
 ## What It Can Do
 
 ### Instant File-Name Search
@@ -63,14 +135,6 @@ Type a few characters and results update immediately over the in-memory index. M
 | Warm relaunch from snapshot | about 1 s |
 | Common per-keystroke queries | about 0.1-3 ms |
 | Broad queries over millions of rows | often under 100 ms |
-
-The app persists an LZFSE-compressed binary snapshot at:
-
-```text
-~/Library/Application Support/Maverything/index.mvidx
-```
-
-On launch, it loads the snapshot first and resumes from the saved FSEvents id. If the snapshot is too old to trust, it reindexes for correctness.
 
 ### Everything-Style Query Syntax
 
@@ -172,65 +236,17 @@ macOS does not expose the same primitives, so Maverything rebuilds the design ar
 | `Everything.db` | LZFSE-compressed snapshot |
 | Volume database | local volume discovery plus custom roots |
 
+### Where the Index Is Saved
+
+The app persists an LZFSE-compressed binary snapshot at:
+
+```text
+~/Library/Application Support/Maverything/index.mvidx
+```
+
+On launch, it loads the snapshot first and resumes from the saved FSEvents id. If the snapshot is too old to trust, it reindexes for correctness.
+
 The app is native SwiftUI/AppKit with no runtime database server and no telemetry.
-
-## Install
-
-### Option 1: Download the DMG
-
-Download the newest build from:
-
-```text
-https://github.com/kim-dongryeong/maverything/releases/latest
-```
-
-Open the DMG, then either double-click **Maverything** and choose **Install and Open**, or drag it onto **Applications**.
-
-If an older version is installed, Maverything offers to replace it. Releases are signed with a Developer ID and notarized by Apple.
-
-### Option 2: Homebrew (personal tap)
-
-A cask definition is kept in [`packaging/homebrew/maverything.rb`](packaging/homebrew/maverything.rb).
-
-## First Run: Full Disk Access
-
-To search your whole Mac, Maverything needs **Full Disk Access**.
-
-Without it, macOS restricts what a third-party app can read, so Maverything will still work but results will be incomplete. On first launch, the app opens an onboarding sheet that points to:
-
-```text
-System Settings > Privacy & Security > Full Disk Access
-```
-
-Enable Maverything there, then reindex.
-
-Maverything is intentionally **not sandboxed** because whole-disk indexing and unrestricted file reveal/open workflows are incompatible with the App Sandbox.
-
-## Privacy and Security
-
-Maverything asks for Full Disk Access, so the trust bar should be high:
-
-- no telemetry
-- no analytics SDK
-- no cloud sync
-- no network calls for your index
-- no file contents stored for normal name search
-- update checks only fetch the signed update feed (`appcast.xml`) from this repository
-- diagnostics are off by default
-
-The index stays on your machine:
-
-```text
-~/Library/Application Support/Maverything/
-```
-
-If diagnostics are enabled, logs go to:
-
-```text
-~/Library/Logs/Maverything/maverything-diag.log
-```
-
-Diagnostics can include local paths, so they are opt-in only.
 
 ## Updates
 

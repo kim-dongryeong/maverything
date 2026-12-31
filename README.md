@@ -20,6 +20,10 @@
 </p>
 
 <p align="center">
+  <a href="https://kimdongryeong.kr/maverything/"><b>Try it in your browser</b></a>, no download needed · <a href="https://kimdongryeong.kr/maverything/ko/">한국어</a>
+</p>
+
+<p align="center">
   <b>Notarized by Apple.</b> Your list of files stays on your Mac and is never sent anywhere.
 </p>
 
@@ -63,9 +67,15 @@ Open the DMG, then either double-click **Maverything** and choose **Install and 
 
 If an older version is installed, Maverything offers to replace it. Releases are signed with a Developer ID and notarized by Apple.
 
-### Option 2: Homebrew (personal tap)
+### Option 2: Homebrew
 
-A cask definition is kept in [`packaging/homebrew/maverything.rb`](packaging/homebrew/maverything.rb).
+```bash
+brew tap kim-dongryeong/maverything https://github.com/kim-dongryeong/maverything
+brew trust --cask kim-dongryeong/maverything/maverything
+brew install --cask kim-dongryeong/maverything/maverything
+```
+
+Homebrew asks you to trust casks that are not in its own collection, which is what the second line does. This also puts `mvfind` and `mv-mcp` on your `PATH`.
 
 ## First Run: Full Disk Access
 
@@ -344,7 +354,7 @@ Areas still expected to evolve:
 
 - more polished onboarding and permission diagnostics
 - broader hardware benchmark table
-- Homebrew cask publication
+- a place in Homebrew's own collection
 - more tests around UI-level workflows
 
 ## Feedback

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maverything: 입력하는 순간 찾아 주는 Mac 파일 검색</title>
+<meta name="description" content="무료 Mac 파일 검색 앱입니다. 이름의 일부만 입력하면 맞는 파일이 바로 나옵니다. Spotlight에 나오지 않는 파일도 찾습니다. 브라우저에서 바로 써 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maverything: 입력하는 순간 찾아 주는 Mac 파일 검색">
+<meta property="og:description" content="무료 Mac 파일 검색 앱입니다. 이름의 일부만 입력하면 맞는 파일이 바로 나옵니다. Spotlight에 나오지 않는 파일도 찾습니다. 브라우저에서 바로 써 보세요.">
+<meta property="og:url" content="https://kimdongryeong.kr/maverything/ko/">
+<meta property="og:image" content="https://kimdongryeong.kr/maverything/assets/img/og-ko.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c9f55c">
+<link rel="canonical" href="https://kimdongryeong.kr/maverything/ko/">
+<link rel="alternate" hreflang="en" href="https://kimdongryeong.kr/maverything/">
+<link rel="alternate" hreflang="ko" href="https://kimdongryeong.kr/maverything/ko/">
+<link rel="alternate" hreflang="x-default" href="https://kimdongryeong.kr/maverything/">
+<link rel="icon" href="../docs/img/AppIcon.svg">
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=c17ea25b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maverything","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","description":"무료 Mac 파일 검색 앱입니다. 이름의 일부만 입력하면 맞는 파일이 바로 나옵니다. Spotlight에 나오지 않는 파일도 찾습니다. 브라우저에서 바로 써 보세요.","url":"https://kimdongryeong.kr/maverything/ko/","image":"https://kimdongryeong.kr/maverything/assets/img/og.png","downloadUrl":"https://github.com/kim-dongryeong/maverything/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Kim Dongryeong","url":"https://kimdongryeong.kr/"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-folder" viewBox="0 0 32 32"><path d="M3 9a3 3 0 0 1 3-3h7l3 3h10a3 3 0 0 1 3 3v2H3z" fill="#3f9fe8"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#63b8f5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 32 32"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#b9c4bf"/><path d="M19 3v6h6" fill="#e4ebe8" stroke="#b9c4bf"/><path class="tag" d="M6 18h19v6H6z" style="fill:var(--tag,#8a9a93)"/><path d="M10 12h8M10 15h11" stroke="#c3cdc9" stroke-width="1.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="3" fill="#7cc4f4"/><path d="M3 23l8-8 6 6 4-4 8 7v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3z" fill="#2f9e6b"/><circle cx="22" cy="12" r="2.6" fill="#ffd84a"/></symbol>
+<symbol id="i-audio" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#f2557b"/><path d="M13 21V10l9-2v11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="11" cy="21" r="2.6" fill="#fff"/><circle cx="20" cy="19" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-video" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3" fill="#2d3563"/><path d="M13.5 12l7 4-7 4z" fill="#fff"/></symbol>
+<symbol id="i-archive" viewBox="0 0 32 32"><path d="M8 3h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#f1efe6" stroke="#c9c2a8"/><path d="M14 4h2v3h-2zM16 7h2v3h-2zM14 10h2v3h-2zM16 13h2v3h-2z" fill="#8d8567"/><rect x="13" y="18" width="6" height="7" rx="1.5" fill="#8d8567"/></symbol>
+<symbol id="i-app" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6" fill="#5b8def"/><circle cx="16" cy="16" r="6" fill="#fff"/></symbol>
+<symbol id="i-code" viewBox="0 0 32 32"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#c4cdc9"/><path d="M19 3v6h6" fill="#e9eeec" stroke="#c4cdc9"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">자세한 설명으로 이동</a>
+<div class="field">
+<nav class="wrap" aria-label="사이트">
+  <a class="brand" href="#top"><img src="../docs/img/AppIcon.svg" width="40" height="40" alt="">Maverything</a>
+  <div class="links"><a href="#questions">궁금한 점</a><a href="../" hreflang="en" lang="en">English</a><a class="only-wide" href="https://github.com/kim-dongryeong/maverything">GitHub</a></div>
+</nav>
+<header class="wrap hero" id="top">
+  <h1>Mac의 모든 파일을 입력하는 순간 찾습니다</h1>
+  <div class="pitch"><p>이름의 일부만 기억나도 됩니다. 한 글자 칠 때마다 Mac의 모든 파일을 찾습니다. Spotlight에 나오지 않는 파일까지요.</p><div class="get"><a class="btn " data-dl href="https://github.com/kim-dongryeong/maverything/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mac용 다운로드</span></a><small><span data-ver></span>무료. macOS 14 이상, Apple Silicon과 Intel.</small></div></div>
+</header>
+<section class="wrap stage" id="try" aria-label="Maverything 써 보기">
+  <div class="stories" role="group" aria-label="예시">
+    <button type="button" id="play" class="playbtn" aria-label="예시 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
+    <button type="button" data-story="0" aria-pressed="false">2026년 청구서</button><button type="button" data-story="1" aria-pressed="false">노을 사진</button><button type="button" data-story="2" aria-pressed="false">방금 저장한 PDF</button><button type="button" data-story="3" aria-pressed="false">용량을 차지하는 파일</button><button type="button" data-story="4" aria-pressed="false">숨겨진 설정 파일</button>
+  </div>
+  <div class="win" id="demo">
+    <div class="chrome"><i></i><i></i><i></i><b>Maverything</b>
+      <div class="search"><label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="text" placeholder="Search every file on your Mac" aria-label="예시 파일 검색" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></label><span class="ghost" aria-hidden="true"></span><button type="button" class="clear" hidden aria-label="검색어 지우기"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="var(--card)" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    </div>
+    <div class="chips" role="group" aria-label="파일 종류"><button type="button" data-type="all" aria-pressed="false">All</button><button type="button" data-type="folders" aria-pressed="false">Folders</button><button type="button" data-type="files" aria-pressed="false">Files</button><button type="button" data-type="documents" aria-pressed="false">Documents</button><button type="button" data-type="images" aria-pressed="false">Images</button><button type="button" data-type="audio" aria-pressed="false">Audio</button><button type="button" data-type="video" aria-pressed="false">Video</button><button type="button" data-type="archives" aria-pressed="false">Archives</button><button type="button" data-type="apps" aria-pressed="false">Apps</button></div>
+    <div class="thead"><button type="button" data-key="name">Name</button><button type="button" data-key="path">Path</button><button type="button" data-key="size">Size</button><button type="button" data-key="date">Date Modified</button></div>
+    <div class="mid"><div class="scroll" tabindex="0" role="listbox" aria-label="검색 결과"><div class="space"></div><p class="none" hidden>그런 이름의 예시 파일이 없습니다. 청구서, 서울, 예산안을 입력해 보세요.</p></div><div class="pane"></div></div>
+    <div class="status"><span class="count" role="status"></span><span class="total"></span><span class="ms"></span></div>
+    <div class="look" hidden></div><div class="toast" role="status"></div>
+  </div>
+  <div class="under"><p id="note">가상의 파일로 만든, 실제로 검색되는 시연입니다. 검색창을 누르고 아무 단어나 입력해 보세요.</p><div class="views" role="group" aria-label="보기 방식"><span>보기</span><button type="button" data-view="table" aria-pressed="false">표</button><button type="button" data-view="compact" aria-pressed="false">간단히</button><button type="button" data-view="preview" aria-pressed="false">미리보기</button><button type="button" data-view="grid" aria-pressed="false">아이콘</button></div></div>
+</section>
+</div>
+
+<main id="main">
+<section class="wrap letters">
+  <div class="say"><h2>몇 글자면 충분합니다</h2><p>실제 앱으로 파일 783,033개를 검색한 기록입니다. “invoice 2026”을 입력하면서 글자마다 남은 파일 수를 적었습니다.</p></div>
+  <ol class="drop"><li style="--w:100.000%"><span class="typed"><em>입력하기 전</em></span><span class="bar"></span><strong>783,033</strong></li><li style="--w:64.041%"><span class="typed">i</span><span class="bar"></span><strong>501,463</strong></li><li style="--w:31.340%"><span class="typed">in</span><span class="bar"></span><strong>245,406</strong></li><li style="--w:0.074%"><span class="typed">inv</span><span class="bar"></span><strong>576</strong></li><li style="--w:0.026%"><span class="typed">invo</span><span class="bar"></span><strong>204</strong></li><li style="--w:0.006%"><span class="typed">invoice</span><span class="bar"></span><strong>50</strong></li><li style="--w:0.002%"><span class="typed">invoice 2026</span><span class="bar"></span><strong>16</strong></li></ol>
+  <p class="foot">Maverything 1.1.11, M3 Max MacBook Pro에서 기록했습니다. 이 중 가장 오래 걸린 글자가 14.7밀리초였습니다.</p>
+</section>
+
+<section class="spot"><div class="wrap">
+  <div class="say"><h2>Spotlight에 없는 파일도 나옵니다</h2><p>Spotlight는 숨겨진 파일과 여러 시스템 폴더를 일부러 건너뜁니다. 평소에는 괜찮지만, 필요한 파일이 거기에 있으면 곤란합니다. 제 Mac에서 같은 이름을 양쪽으로 찾아 봤습니다.</p></div>
+  <table><thead><tr><th scope="col">찾은 이름</th><th scope="col">Spotlight</th><th scope="col">Maverything</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>.zshrc</span><small>터미널 설정</small></th><td class="zero">0</td><td>5</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>.gitconfig</span><small>Git 설정</small></th><td class="zero">0</td><td>1</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>node_modules</span><small>프로젝트 안의 코드 라이브러리</small></th><td>118</td><td>581</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>hosts</span><small>네트워크 설정 파일과 이 단어가 든 파일</small></th><td>43</td><td>305</td></tr></tbody></table>
+  <p class="foot">2026년 12월 31일 macOS 26.3에서 찾은 파일과 폴더 수입니다. Spotlight는 “mdfind -name”, Maverything은 함께 들어 있는 “mvfind” 명령으로 셌습니다.</p>
+</div></section>
+
+<section class="wrap real">
+  <div class="say"><h2>하루 종일, 단축키 하나로</h2><p>켜 두고 잊어버리세요. 새로 만들거나 이름을 바꾸거나 지운 파일이 저절로 반영됩니다.</p></div>
+  <figure class="vid"><video muted loop playsinline preload="none" poster="../assets/img/app-table.webp" width="1680" height="930" aria-label="앱 녹화 영상: invoice 2026을 입력하고, sunset jpg를 입력하고, 사진 하나를 크게 본다"><source src="../assets/img/real-app.mp4" type="video/mp4"></video><figcaption><button type="button" class="vidbtn" aria-label="녹화 영상 재생 또는 멈춤"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button><span>실제 앱을 녹화한 화면입니다.</span></figcaption></figure>
+  <ol class="keys"><li><div class="caps"><kbd>⌥</kbd><kbd>Space</kbd></div><h3>어느 앱에서든 열기</h3><p>하던 일 위로 검색창이 나타납니다.</p></li><li><div class="caps"><kbd>Space</kbd></div><h3>열기 전에 미리 보기</h3><p>결과를 고르면 사진, PDF, 영상을 그 자리에서 볼 수 있습니다.</p></li><li><div class="caps"><kbd class="wide">return</kbd></div><h3>파일 열기</h3><p>⌘R을 누르면 Finder에서 보여 주고, 다른 앱으로 바로 끌어다 놓을 수도 있습니다.</p></li></ol>
+  <figure class="dark"><img src="../assets/img/app-dark-preview.webp" width="1680" height="930" loading="lazy" alt="다크 모드의 앱. 왼쪽에 노을 사진 목록, 오른쪽에 큰 미리보기가 있다"><figcaption>Mac을 따라 다크 모드로 바뀝니다. 사진은 미리보기 화면입니다.</figcaption></figure>
+</section>
+
+<section class="wrap more">
+  <div class="say"><h2>더 정확하게 찾고 싶을 때</h2><p>평범한 단어만으로 충분합니다. 더 좁히고 싶을 때만 아래 표현을 쓰세요. 누르면 위의 시연에서 바로 실행됩니다.</p></div>
+  <ul class="asks"><li><button type="button" data-try="청구서 -2025"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>청구서 -2025</span><span>2025년 것은 빼고</span></button></li><li><button type="button" data-try="size:&gt;1gb"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>size:&gt;1gb</span><span>1GB보다 큰 파일</span></button></li><li><button type="button" data-try="dm:week"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>dm:week</span><span>최근 일주일 안에 바뀐 파일</span></button></li><li><button type="button" data-try="ext:pdf,docx"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>ext:pdf,docx</span><span>PDF와 Word 파일만</span></button></li><li><button type="button" data-try="노을|바다"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>노을|바다</span><span>둘 중 하나라도</span></button></li><li><button type="button" data-try="type:video"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>type:video</span><span>모든 영상</span></button></li></ul>
+</section>
+
+<section class="wrap devs">
+  <div class="say"><h2>터미널과 AI 도우미도 함께 씁니다</h2><p>앱 안에 작은 도구 두 개가 들어 있습니다. 앱과 같은 실시간 목록을 쓰므로, 코딩 에이전트가 디스크를 다 뒤지지 않고 파일을 찾습니다.</p></div>
+  <div class="codes"><div class="code"><div class="codehead"><span>터미널에서</span><button type="button" data-copy>복사</button></div><pre tabindex="0"><code>alias mvfind=/Applications/Maverything.app/Contents/Helpers/mvfind
+mvfind "invoice 2026" --sort date --limit 5</code></pre></div><div class="code"><div class="codehead"><span>Claude Code에서 (다른 MCP 프로그램도 됩니다)</span><button type="button" data-copy>복사</button></div><pre tabindex="0"><code>claude mcp add --scope user maverything -- /Applications/Maverything.app/Contents/Helpers/mv-mcp</code></pre></div></div>
+</section>
+
+<section class="wrap trust" id="questions">
+  <div class="say"><h2>당연히 궁금한 것들</h2><p>모든 파일 이름을 보는 앱이라면 먼저 설명해야 합니다.</p></div>
+  <div class="qa"><details open><summary>왜 ‘전체 디스크 접근 권한’이 필요한가요?</summary><p>macOS는 사용자가 허락하기 전까지 디스크의 일부를 모든 앱에게 숨깁니다. 권한이 없어도 작동하지만, 결과에서 빠지는 파일이 생깁니다.</p></details><details><summary>제 Mac의 정보를 밖으로 보내나요?</summary><p>아니요. 파일 목록은 Mac 안에만 있습니다. 계정, 광고, 추적이 없습니다. 인터넷에는 새 버전이 나왔는지 확인할 때만 연결합니다.</p></details><details><summary>열어도 안전한지 어떻게 아나요?</summary><p>모든 버전은 배포 전에 Apple의 악성 코드 검사를 통과했고, 등록된 개발자의 서명이 있습니다. 소스 코드는 공개하지 않습니다. 나중에 아시는 것보다 미리 말씀드리는 편이 낫다고 생각합니다.</p></details><details><summary>파일 안의 내용도 찾나요?</summary><p>이름을 찾는 앱입니다. <code>content:단어</code>를 붙이면 텍스트 파일의 내용도 찾지만, 파일을 하나씩 읽으므로 더 느립니다.</p></details><details><summary>메모리를 얼마나 쓰나요?</summary><p>이름 목록을 메모리에 두기 때문에 파일 수에 따라 다릅니다. 재 보니 파일 78만 개일 때 약 230MB, 450만 개일 때 약 1.1GB였습니다.</p></details><details><summary>외장 드라이브와 네트워크 폴더도 되나요?</summary><p>외장 드라이브는 연결하면 자동으로 추가됩니다. 네트워크 폴더는 설정에서 추가하며, 정해진 간격으로 다시 확인합니다.</p></details><details><summary>앱 화면도 한국어인가요?</summary><p>1.1.11 버전의 화면은 영어입니다. 한글 파일 이름은 그대로 검색됩니다.</p></details><details><summary>Windows의 Everything과 관련이 있나요?</summary><p>아니요. Mac으로 옮긴 뒤 그 프로그램이 그리워서 직접 만들었습니다. voidtools와는 관계가 없습니다.</p></details><details><summary>어떻게 지우나요?</summary><p>앱을 종료하고 휴지통에 넣으면 됩니다. 파일 목록까지 지우려면 <code>~/Library/Application Support/Maverything</code> 폴더를 지우세요.</p></details></div>
+</section>
+</main>
+
+<div class="field end"><section class="wrap start" id="get">
+  <div><h2>그 파일, 지금 찾아보세요</h2><a class="btn " data-dl href="https://github.com/kim-dongryeong/maverything/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mac용 다운로드</span></a><small><span data-ver></span>무료. macOS 14 이상, Apple Silicon과 Intel.</small></div>
+  <ol><li><b>받은 파일을 열고</b> Maverything을 두 번 클릭하세요.</li><li><b>전체 디스크 접근 권한을 허용하세요.</b> 그래야 모든 파일이 나옵니다.</li><li><b>첫 검사를 기다리세요.</b> 보통 1분이 안 걸리고, 그 뒤로는 켜자마자 검색할 수 있습니다.</li></ol>
+  <div class="brew"><div class="code"><div class="codehead"><span>Homebrew로 설치</span><button type="button" data-copy>복사</button></div><pre tabindex="0"><code>brew tap kim-dongryeong/maverything https://github.com/kim-dongryeong/maverything
+brew trust --cask kim-dongryeong/maverything/maverything
+brew install --cask kim-dongryeong/maverything/maverything</code></pre></div></div>
+</section>
+<footer class="wrap"><p>만든 사람: <a href="https://kimdongryeong.kr/">Kim Dongryeong</a></p><p class="flinks"><a href="https://github.com/kim-dongryeong/maverything#readme">전체 설명서(영어)</a><a href="https://github.com/kim-dongryeong/maverything/releases">버전 기록(영어)</a><a href="https://github.com/kim-dongryeong/maverything/issues">문제 알리기</a><a href="../EULA.html">사용 조건(영어)</a></p></footer></div>
+<script>
+window.MV_TEXT = Object.assign({"words":["청구서 2026","노을"],"rename":[["Harbor Cafe invoice","하버카페 청구서"],["Maple Books invoice","단풍서점 청구서"],["Invoice tracker 2026","청구서 관리 2026"],["Invoice template","청구서 양식"],["invoice_2026_hosting","호스팅_청구서_2026"],["Invoice","청구서"],["Studio North","북촌스튜디오"],["Harbor Cafe menu v3","하버카페 메뉴판 3차"],["Harbor Cafe logo","하버카페 로고"],["Harbor Cafe contract signed","하버카페 계약서 서명본"],["Maple Books poster final FINAL","단풍서점 포스터 최종_진짜최종"],["Maple Books poster final","단풍서점 포스터 최종"],["Maple Books brief","단풍서점 기획안"],["Lease 2026","임대차계약서 2026"],["Home insurance","주택화재보험"],["Electricity bill November","11월 전기요금"],["Floor plan","우리집 평면도"],["Passport scan","여권 사본"],["Vaccination record","예방접종 증명서"],["Resume 2026","이력서 2026"],["Cover letter","자기소개서"],["Quarterly report Q","분기 보고서 "],["Budget","예산안"],["Meeting notes December","12월 회의록"],["Meeting notes November","11월 회의록"],["Team photo","팀 단체사진"],["Tax return","종합소득세 신고서"],["Receipts 2026","영수증 모음 2026"],["Kimchi stew","김치찌개"],["Banana bread","바나나빵"],["Grandma's dumplings","할머니 만두 레시피"],["boarding-pass","탑승권"],["hotel confirmation Reykjavik","호텔 예약확인서 레이캬비크"],["concert tickets","공연 티켓"],["headphones manual","헤드폰 설명서"],["museum map","박물관 지도"],["drone footage raw","드론 촬영 원본"],["old laptop backup","옛날 노트북 백업"],["Glacier hike","빙하 트레킹"],["Waterfall timelapse","폭포 타임랩스"],["Ceremony full","결혼식 전체"],["First dance","첫 춤"],["Birthday surprise","생일 깜짝파티"],["Piano sketch","피아노 스케치"],["Guitar loop","기타 루프"],["Idea for the chorus","후렴 아이디어"],["Interview with Mina","미나 인터뷰"],["To do","할 일"],["Kamakura sunset","가마쿠라 노을"],["Enoshima sunset","에노시마 노을"],["Sunset over Lagos","라고스의 노을"],["Sunset from the boat","배에서 본 노을"],["Midnight sunset","한밤의 노을"],["Balcony sunset","베란다 노을"],["Sunset walk","노을 산책"],["sunset-hero","노을-대표이미지"],["Northern lights","오로라"],["Vestrahorn","베스트라호른"],["Alps morning","알프스 아침"],["Alps ridge","알프스 능선"],["Beach day","바다 나들이"],["Hyeopjae beach","협재 바다"],["Beach at dusk","해질녘 바다"],["Seoul at night","서울 야경"],["Rooftop view","옥상 풍경"],["Sahara dunes","사하라 사막"],["Foggy forest","안개 낀 숲"],["Autumn forest","가을 숲"],["Milky way","은하수"]],"play":"예시 재생","pause":"예시 멈추기","close":"미리보기 닫기","size":"크기","modified":"수정한 날","where":"위치","asc":", 오름차순","desc":", 내림차순","opens":"실제 앱에서는 파일이 열립니다.","free":"가상의 파일로 만든, 실제로 검색되는 시연입니다. 검색창을 누르고 아무 단어나 입력해 보세요.","notes":["기억나는 단어를 순서와 상관없이 입력하세요.","사진을 찾을 때는 아이콘 보기로 바꾸세요.","최근 파일이 먼저 나와서, 방금 저장한 파일이 맨 위에 있습니다.","Size를 한 번 누르면 큰 폴더와 파일부터 나옵니다.","숨겨진 파일도 다른 파일처럼 나옵니다."]}, { base: "../", files: n => "예시 파일 #개".replace("#", n), results: (s, n) => n === 1 ? "결과 1개" : "결과 #개".replace("#", s) });
+</script>
+<script src="../assets/demo.js?v=c17ea25b" defer></script>
+<script src="../assets/page.js?v=c17ea25b" defer></script>
+</body>
+</html>

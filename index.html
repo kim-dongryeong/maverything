@@ -1,110 +1,117 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maverything: find any file on your Mac as you type</title>
-<meta name="description" content="Free file search for Mac. Type part of a file name and see it instantly. Works like Everything on Windows.">
+<meta name="description" content="Free file search for Mac. Type any part of a name and every matching file shows up at once, including the ones Spotlight leaves out. Try it in your browser.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Maverything: find any file on your Mac as you type">
-<meta property="og:description" content="Free file search for Mac. Type part of a file name and see it instantly.">
-<meta property="og:image" content="https://kimdongryeong.kr/maverything/docs/img/maverything-main.png">
+<meta property="og:description" content="Free file search for Mac. Type any part of a name and every matching file shows up at once, including the ones Spotlight leaves out. Try it in your browser.">
+<meta property="og:url" content="https://kimdongryeong.kr/maverything/">
+<meta property="og:image" content="https://kimdongryeong.kr/maverything/assets/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c9f55c">
 <link rel="canonical" href="https://kimdongryeong.kr/maverything/">
+<link rel="alternate" hreflang="en" href="https://kimdongryeong.kr/maverything/">
+<link rel="alternate" hreflang="ko" href="https://kimdongryeong.kr/maverything/ko/">
+<link rel="alternate" hreflang="x-default" href="https://kimdongryeong.kr/maverything/">
 <link rel="icon" href="docs/img/AppIcon.svg">
-<style>
-:root{--bg:#fff;--fg:#14211c;--mut:#54635c;--line:#dfe7e3;--soft:#f3f8f5;--acc:#0a7a55;--on:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#101614;--fg:#e9f1ed;--mut:#a3b3ab;--line:#28332e;--soft:#18211d;--acc:#34d399;--on:#06251a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main,footer{max-width:960px;margin:auto;padding:0 20px}
-header{text-align:center;padding:56px 0 36px}
-h1{font-size:clamp(32px,6vw,50px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 12px;text-wrap:balance}
-h2{font-size:27px;letter-spacing:-.01em;margin:64px 0 18px}
-h3{margin:0 0 4px;font-size:18px}
-p{margin:0 0 14px}.mut{color:var(--mut)}
-.lead{font-size:20px;color:var(--mut);max-width:620px;margin:0 auto 26px}
-.btn{display:inline-block;background:var(--acc);color:var(--on);font-weight:650;font-size:20px;padding:15px 34px;border-radius:12px;text-decoration:none}
-.btn:hover{filter:brightness(1.1)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
-.under{margin:12px 0 0;font-size:15px;color:var(--mut)}
-.trust{max-width:640px;margin:22px auto 0;padding:14px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:16px}
-.demo{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 14px 44px rgba(0,30,20,.22)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
-.ex{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:12px 22px;align-items:baseline;margin:0}
-.ex dt{font-weight:600}.ex dd{margin:0}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-figure{margin:0}figure img{width:100%;height:auto;display:block}figcaption{text-align:center;font-size:15px;color:var(--mut)}
-a{color:var(--acc)}ol{padding-left:22px}
-footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:44px;font-size:15px}
-footer a{margin-right:18px}
-@media(max-width:520px){.ex{grid-template-columns:1fr;gap:2px}.ex dd{margin-bottom:14px}}
-</style>
+<link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=c17ea25b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Maverything","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","description":"Free file search for Mac. Type any part of a name and every matching file shows up at once, including the ones Spotlight leaves out. Try it in your browser.","url":"https://kimdongryeong.kr/maverything/","image":"https://kimdongryeong.kr/maverything/assets/img/og.png","downloadUrl":"https://github.com/kim-dongryeong/maverything/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Kim Dongryeong","url":"https://kimdongryeong.kr/"}}</script>
 </head>
 <body>
-<main>
-<header>
-  <img src="docs/img/AppIcon.svg" width="88" height="88" alt="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-folder" viewBox="0 0 32 32"><path d="M3 9a3 3 0 0 1 3-3h7l3 3h10a3 3 0 0 1 3 3v2H3z" fill="#3f9fe8"/><path d="M3 12h26v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#63b8f5"/></symbol>
+<symbol id="i-doc" viewBox="0 0 32 32"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#b9c4bf"/><path d="M19 3v6h6" fill="#e4ebe8" stroke="#b9c4bf"/><path class="tag" d="M6 18h19v6H6z" style="fill:var(--tag,#8a9a93)"/><path d="M10 12h8M10 15h11" stroke="#c3cdc9" stroke-width="1.4"/></symbol>
+<symbol id="i-image" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="3" fill="#7cc4f4"/><path d="M3 23l8-8 6 6 4-4 8 7v0a3 3 0 0 1-3 2H6a3 3 0 0 1-3-3z" fill="#2f9e6b"/><circle cx="22" cy="12" r="2.6" fill="#ffd84a"/></symbol>
+<symbol id="i-audio" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="5" fill="#f2557b"/><path d="M13 21V10l9-2v11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="11" cy="21" r="2.6" fill="#fff"/><circle cx="20" cy="19" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-video" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3" fill="#2d3563"/><path d="M13.5 12l7 4-7 4z" fill="#fff"/></symbol>
+<symbol id="i-archive" viewBox="0 0 32 32"><path d="M8 3h16a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#f1efe6" stroke="#c9c2a8"/><path d="M14 4h2v3h-2zM16 7h2v3h-2zM14 10h2v3h-2zM16 13h2v3h-2z" fill="#8d8567"/><rect x="13" y="18" width="6" height="7" rx="1.5" fill="#8d8567"/></symbol>
+<symbol id="i-app" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6" fill="#5b8def"/><circle cx="16" cy="16" r="6" fill="#fff"/></symbol>
+<symbol id="i-code" viewBox="0 0 32 32"><path d="M8 3h11l6 6v18a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="#fff" stroke="#c4cdc9"/><path d="M19 3v6h6" fill="#e9eeec" stroke="#c4cdc9"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to the details</a>
+<div class="field">
+<nav class="wrap" aria-label="Site">
+  <a class="brand" href="#top"><img src="docs/img/AppIcon.svg" width="40" height="40" alt="">Maverything</a>
+  <div class="links"><a href="#questions">Questions</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a class="only-wide" href="https://github.com/kim-dongryeong/maverything">GitHub</a></div>
+</nav>
+<header class="wrap hero" id="top">
   <h1>Find any file on your Mac as you type</h1>
-  <p class="lead">Type any part of a file name and it shows up right away. If you miss Everything from Windows, this is for you.</p>
-  <a class="btn" id="dl" href="https://github.com/kim-dongryeong/maverything/releases/latest">Download for Mac</a>
-  <p class="under"><span id="ver"></span>Free. macOS 14 or later, Apple Silicon and Intel.</p>
-  <p class="trust"><strong>Notarized by Apple.</strong> Your list of files stays on your Mac and is never sent anywhere.</p>
+  <div class="pitch"><p>Remember any part of the name? Type it. Maverything searches every file with each letter, even the ones Spotlight leaves out.</p><div class="get"><a class="btn " data-dl href="https://github.com/kim-dongryeong/maverything/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a><small><span data-ver></span>Free. macOS 14 or later, Apple Silicon and Intel.</small></div></div>
 </header>
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/maverything-main.png">
-  <img class="demo" src="docs/img/maverything-demo.gif" width="1200" height="664" alt="Typing invoice, then invoice 2026, narrows 779,332 files down to 16 results">
-</picture>
-<p class="under" style="text-align:center">Recorded with sample files on a Mac with about 780,000 files indexed. The number at the bottom right is the real search time.</p>
-
-<h2>Just type what you remember</h2>
-<dl class="ex">
-  <dt>invoice</dt><dd>Every file and folder with “invoice” in its name</dd>
-  <dt>invoice 2026</dt><dd>Only the ones that also have “2026”. The order doesn’t matter.</dd>
-  <dt>sunset jpg</dt><dd>Your sunset photos</dd>
-</dl>
-<p class="mut" style="margin-top:18px">Click Images, Documents or Video to narrow it down, or click a column to sort by date or size. There is nothing to memorize.</p>
-
-<h2>What makes it different</h2>
-<div class="cols">
-  <div><h3>It looks everywhere</h3><p class="mut">Hidden files, system folders and external drives are included. Spotlight leaves many of these out.</p></div>
-  <div><h3>It stays up to date</h3><p class="mut">New, renamed and deleted files show up on their own.</p></div>
-  <div><h3>It’s one shortcut away</h3><p class="mut">Press Option-Space from any app. Press Space on a result to preview it.</p></div>
+<section class="wrap stage" id="try" aria-label="Try Maverything">
+  <div class="stories" role="group" aria-label="Examples">
+    <button type="button" id="play" class="playbtn" aria-label="Play the examples"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
+    <button type="button" data-story="0" aria-pressed="false">An invoice from 2026</button><button type="button" data-story="1" aria-pressed="false">Sunset photos</button><button type="button" data-story="2" aria-pressed="false">The PDF I just saved</button><button type="button" data-story="3" aria-pressed="false">What fills my disk</button><button type="button" data-story="4" aria-pressed="false">A hidden settings file</button>
+  </div>
+  <div class="win" id="demo">
+    <div class="chrome"><i></i><i></i><i></i><b>Maverything</b>
+      <div class="search"><label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input type="text" placeholder="Search every file on your Mac" aria-label="Search the sample files" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></label><span class="ghost" aria-hidden="true"></span><button type="button" class="clear" hidden aria-label="Clear the search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="var(--card)" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    </div>
+    <div class="chips" role="group" aria-label="Kind of file"><button type="button" data-type="all" aria-pressed="false">All</button><button type="button" data-type="folders" aria-pressed="false">Folders</button><button type="button" data-type="files" aria-pressed="false">Files</button><button type="button" data-type="documents" aria-pressed="false">Documents</button><button type="button" data-type="images" aria-pressed="false">Images</button><button type="button" data-type="audio" aria-pressed="false">Audio</button><button type="button" data-type="video" aria-pressed="false">Video</button><button type="button" data-type="archives" aria-pressed="false">Archives</button><button type="button" data-type="apps" aria-pressed="false">Apps</button></div>
+    <div class="thead"><button type="button" data-key="name">Name</button><button type="button" data-key="path">Path</button><button type="button" data-key="size">Size</button><button type="button" data-key="date">Date Modified</button></div>
+    <div class="mid"><div class="scroll" tabindex="0" role="listbox" aria-label="Results"><div class="space"></div><p class="none" hidden>No sample file has that in its name. Try “invoice”, “seoul” or “budget”.</p></div><div class="pane"></div></div>
+    <div class="status"><span class="count" role="status"></span><span class="total"></span><span class="ms"></span></div>
+    <div class="look" hidden></div><div class="toast" role="status"></div>
+  </div>
+  <div class="under"><p id="note">This is a working copy with made-up files, running in your browser. Click the search field and type anything.</p><div class="views" role="group" aria-label="View"><span>View</span><button type="button" data-view="table" aria-pressed="false">Table</button><button type="button" data-view="compact" aria-pressed="false">Compact</button><button type="button" data-view="preview" aria-pressed="false">Preview</button><button type="button" data-view="grid" aria-pressed="false">Icons</button></div></div>
+</section>
 </div>
 
-<h2>Pick the view you like</h2>
-<div class="shots">
-  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-search.png" alt="Table view with search results"><figcaption>Table</figcaption></figure>
-  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-grid.png" alt="Grid view with photo thumbnails"><figcaption>Icon grid</figcaption></figure>
-  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-preview.png" alt="Results next to a photo preview"><figcaption>Preview</figcaption></figure>
-  <figure><img loading="lazy" width="2464" height="1464" src="docs/img/maverything-compact.png" alt="Compact list of results"><figcaption>Compact</figcaption></figure>
-</div>
+<main id="main">
+<section class="wrap letters">
+  <div class="say"><h2>A few letters are enough</h2><p>This is the real app searching 783,033 files. I typed “invoice 2026” and wrote down how many files were left after each letter.</p></div>
+  <ol class="drop"><li style="--w:100.000%"><span class="typed"><em>nothing typed yet</em></span><span class="bar"></span><strong>783,033</strong></li><li style="--w:64.041%"><span class="typed">i</span><span class="bar"></span><strong>501,463</strong></li><li style="--w:31.340%"><span class="typed">in</span><span class="bar"></span><strong>245,406</strong></li><li style="--w:0.074%"><span class="typed">inv</span><span class="bar"></span><strong>576</strong></li><li style="--w:0.026%"><span class="typed">invo</span><span class="bar"></span><strong>204</strong></li><li style="--w:0.006%"><span class="typed">invoice</span><span class="bar"></span><strong>50</strong></li><li style="--w:0.002%"><span class="typed">invoice 2026</span><span class="bar"></span><strong>16</strong></li></ol>
+  <p class="foot">Recorded with Maverything 1.1.11 on an M3 Max MacBook Pro. The slowest of these letters took 14.7 milliseconds.</p>
+</section>
 
-<h2>Getting started</h2>
-<ol>
-  <li>Open the downloaded file and double-click Maverything to install it.</li>
-  <li>Allow <strong>Full Disk Access</strong> when it asks. macOS needs this before any app can see all your files. Without it, some files will be missing from the results.</li>
-  <li>Wait for the first scan. It usually takes under a minute, and after that the app opens ready to search.</li>
-</ol>
+<section class="spot"><div class="wrap">
+  <div class="say"><h2>It lists the files Spotlight doesn’t</h2><p>Spotlight skips hidden files and many system folders on purpose. That is fine until the file you need is one of them. I looked for the same names with both on my Mac.</p></div>
+  <table><thead><tr><th scope="col">Name searched</th><th scope="col">Spotlight</th><th scope="col">Maverything</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>.zshrc</span><small>settings for the Terminal</small></th><td class="zero">0</td><td>5</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>.gitconfig</span><small>settings for Git</small></th><td class="zero">0</td><td>1</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>node_modules</span><small>code libraries inside projects</small></th><td>118</td><td>581</td></tr><tr><th scope="row"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>hosts</span><small>the network file, and others with that word</small></th><td>43</td><td>305</td></tr></tbody></table>
+  <p class="foot">Files and folders found on 31 December 2026, macOS 26.3. Spotlight counted with “mdfind -name”, Maverything with its own “mvfind” command.</p>
+</div></section>
 
-<h2>Is it safe to give it Full Disk Access?</h2>
-<p>That’s a fair question to ask of any app. Maverything has no accounts, ads or tracking. It goes online only to check for updates. The app is checked and notarized by Apple. Its source code is not public.</p>
+<section class="wrap real">
+  <div class="say"><h2>One shortcut away, all day</h2><p>Keep it running and forget about it. New, renamed and deleted files show up on their own.</p></div>
+  <figure class="vid"><video muted loop playsinline preload="none" poster="assets/img/app-table.webp" width="1680" height="930" aria-label="Recording of the app: typing invoice 2026, then sunset jpg, then looking at one photo"><source src="assets/img/real-app.mp4" type="video/mp4"></video><figcaption><button type="button" class="vidbtn" aria-label="Play or pause the recording"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button><span>A recording of the real app.</span></figcaption></figure>
+  <ol class="keys"><li><div class="caps"><kbd>⌥</kbd><kbd>Space</kbd></div><h3>Open it from any app</h3><p>The search window appears over what you are doing.</p></li><li><div class="caps"><kbd>Space</kbd></div><h3>Look before you open</h3><p>Pick a result and see the photo, PDF or video right there.</p></li><li><div class="caps"><kbd class="wide">return</kbd></div><h3>Open the file</h3><p>Or press ⌘R to show it in Finder, or drag it straight into another app.</p></li></ol>
+  <figure class="dark"><img src="assets/img/app-dark-preview.webp" width="1680" height="930" loading="lazy" alt="The app in dark mode with sunset photos on the left and a large preview on the right"><figcaption>It follows your Mac into dark mode. This is the Preview view.</figcaption></figure>
+</section>
+
+<section class="wrap more">
+  <div class="say"><h2>Ask for more when you need to</h2><p>Plain words are all you need. When you want to be exact, add one of these. Click one to try it in the demo.</p></div>
+  <ul class="asks"><li><button type="button" data-try="invoice -2025"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>invoice -2025</span><span>Leave out last year</span></button></li><li><button type="button" data-try="size:&gt;1gb"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>size:&gt;1gb</span><span>Everything over 1 GB</span></button></li><li><button type="button" data-try="dm:week"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>dm:week</span><span>Changed in the last week</span></button></li><li><button type="button" data-try="ext:pdf,docx"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>ext:pdf,docx</span><span>Only PDF and Word files</span></button></li><li><button type="button" data-try="sunset|beach"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>sunset|beach</span><span>Either word</span></button></li><li><button type="button" data-try="type:video"><span class="pill"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12.7 12.7L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>type:video</span><span>Every video</span></button></li></ul>
+</section>
+
+<section class="wrap devs">
+  <div class="say"><h2>Your terminal and AI assistant can search too</h2><p>Two small tools come inside the app. Both use the same live list, so a coding agent finds a file without crawling the whole disk.</p></div>
+  <div class="codes"><div class="code"><div class="codehead"><span>In the terminal</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>alias mvfind=/Applications/Maverything.app/Contents/Helpers/mvfind
+mvfind "invoice 2026" --sort date --limit 5</code></pre></div><div class="code"><div class="codehead"><span>In Claude Code (any MCP client works)</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>claude mcp add --scope user maverything -- /Applications/Maverything.app/Contents/Helpers/mv-mcp</code></pre></div></div>
+</section>
+
+<section class="wrap trust" id="questions">
+  <div class="say"><h2>Fair questions</h2><p>An app that can see every file name should explain itself.</p></div>
+  <div class="qa"><details open><summary>Why does it need Full Disk Access?</summary><p>macOS hides parts of your disk from every app until you allow it. Without that permission Maverything still works, but some files will be missing from the results.</p></details><details><summary>Does it send anything from my Mac?</summary><p>No. The list of your files stays on your Mac. There are no accounts, ads or tracking. The app goes online for one thing: checking whether a new version is out.</p></details><details><summary>How do I know it is safe to open?</summary><p>Apple checks every release for malware before it goes out, and it is signed by a registered developer. The source code is not public, so I would rather say that plainly than leave you to find out.</p></details><details><summary>Does it search inside files?</summary><p>It is made for names. You can add <code>content:word</code> to look inside text files, but that reads them one by one and is slower.</p></details><details><summary>How much memory does it use?</summary><p>It keeps the list of names in memory, so it depends on how many files you have. I measured about 230 MB with 783,000 files and about 1.1 GB with 4.5 million.</p></details><details><summary>Does it see external drives and network folders?</summary><p>External drives are added when you plug them in. Network folders can be added in Settings, and they are checked again on a schedule.</p></details><details><summary>Is it related to Everything for Windows?</summary><p>No. I missed that program after moving to the Mac and built my own. Maverything is not connected to voidtools.</p></details><details><summary>How do I remove it?</summary><p>Quit the app and move it to the Trash. To remove the file list too, delete the folder <code>~/Library/Application Support/Maverything</code>.</p></details></div>
+</section>
 </main>
-<footer>
-  <a href="https://github.com/kim-dongryeong/maverything#readme">Full guide and technical details</a>
-  <a href="https://github.com/kim-dongryeong/maverything/releases">Release notes</a>
-  <a href="https://github.com/kim-dongryeong/maverything/issues">Report a problem</a>
-  <a href="EULA.html">License</a>
-</footer>
+
+<div class="field end"><section class="wrap start" id="get">
+  <div><h2>Find that file now</h2><a class="btn " data-dl href="https://github.com/kim-dongryeong/maverything/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 9L10 13.5 14.5 9M4 17h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download for Mac</span></a><small><span data-ver></span>Free. macOS 14 or later, Apple Silicon and Intel.</small></div>
+  <ol><li><b>Open the download</b> and double-click Maverything.</li><li><b>Allow Full Disk Access</b> when it asks, so it can list everything.</li><li><b>Wait for the first scan.</b> It usually takes under a minute. After that the app opens ready to search.</li></ol>
+  <div class="brew"><div class="code"><div class="codehead"><span>Or with Homebrew</span><button type="button" data-copy>Copy</button></div><pre tabindex="0"><code>brew tap kim-dongryeong/maverything https://github.com/kim-dongryeong/maverything
+brew trust --cask kim-dongryeong/maverything/maverything
+brew install --cask kim-dongryeong/maverything/maverything</code></pre></div></div>
+</section>
+<footer class="wrap"><p>Made by <a href="https://kimdongryeong.kr/">Kim Dongryeong</a>.</p><p class="flinks"><a href="https://github.com/kim-dongryeong/maverything#readme">Full guide</a><a href="https://github.com/kim-dongryeong/maverything/releases">Release notes</a><a href="https://github.com/kim-dongryeong/maverything/issues">Report a problem</a><a href="EULA.html">License</a></p></footer></div>
 <script>
-// The update feed always lists the newest version, so the button never goes stale.
-fetch("appcast.xml").then(r=>r.ok?r.text():Promise.reject()).then(t=>{
-  const x=new DOMParser().parseFromString(t,"text/xml"),e=x.querySelector("enclosure"),u=e&&e.getAttribute("url");
-  if(!u||!u.startsWith("https://github.com/kim-dongryeong/maverything/releases/download/"))return;
-  document.getElementById("dl").href=u;
-  document.getElementById("ver").textContent="Version "+x.querySelector("item > title").textContent+". ";
-}).catch(()=>{});
+window.MV_TEXT = Object.assign({"words":["invoice 2026","sunset"],"play":"Play the examples","pause":"Pause the examples","close":"Close preview","size":"Size","modified":"Modified","where":"Where","asc":", sorted up","desc":", sorted down","opens":"In the app, this opens the file.","free":"This is a working copy with made-up files, running in your browser. Click the search field and type anything.","notes":["Type the words you remember, in any order.","Switch to icons when you are looking for a picture.","The newest files come first, so the one you just saved is on top.","One click on Size puts the biggest folders and files first.","Hidden files show up like any other file."]}, { base: "", files: n => "# sample files".replace("#", n), results: (s, n) => n === 1 ? "1 result" : "# results".replace("#", s) });
 </script>
+<script src="assets/demo.js?v=c17ea25b" defer></script>
+<script src="assets/page.js?v=c17ea25b" defer></script>
 </body>
 </html>

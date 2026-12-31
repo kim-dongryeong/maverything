@@ -52,11 +52,11 @@ ${sym}
   <div class="pitch"><p>${t.lead}</p><div class="get">${cta("")}<small><span data-ver></span>${t.free}</small></div></div>
 </header>
 <section class="wrap stage" id="try" aria-label="${t.demoLabel}">
-  <div class="handson"><p><strong>${t.hands[0]}</strong> ${t.hands[1]}</p></div>
+  <div class="handson"><p><strong>${t.hands[0]}</strong> ${t.hands[1]}</p><div class="views" role="group" aria-label="${t.viewLabel}"><span>${t.viewWord}</span>${[["table", t.views[0]], ["compact", t.views[1]], ["preview", t.views[2]], ["grid", t.views[3]]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
   <div class="stories" role="group" aria-label="${t.storyLabel}">
-    <button type="button" id="play" class="playbtn" aria-label="${t.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
     ${t.stories.map((s, i) => `<button type="button" data-story="${i}" aria-pressed="false">${s}</button>`).join("")}
   </div>
+  <div class="player"><button type="button" id="play" class="playbtn" aria-label="${t.demo.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/><path class="re" d="M4.500 10a5.500 5.500 0 1 0 1.700-4M6.500 2.500v4h4" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="track">${t.stories.map(() => "<span><i></i></span>").join("")}<b class="knob"></b><input type="range" id="seek" min="0" max="100" value="0" step="100" aria-label="${t.demo.seek}"></div><span class="clock" aria-hidden="true"></span></div>
   <div class="win" id="demo">
     <div class="chrome"><i></i><i></i><i></i><b>Maverything</b>
       <div class="search"><div class="box"><label>${lens}<input type="text" placeholder="${t.holder}" aria-label="${t.inputLabel}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></label><span class="ghost" aria-hidden="true"></span><button type="button" class="clear" hidden aria-label="${t.clear}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="var(--card)" stroke-width="1.5" stroke-linecap="round"/></svg></button><button type="button" class="invite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3c2 0 3 1 3 2.5v9C10 16 9 17 7 17m6-14c-2 0-3 1-3 2.5m0 9c0 1.5 1 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>${t.invite[0]}</span><span class="short">${t.invite[1]}</span></button></div>
@@ -69,9 +69,9 @@ ${sym}
     <div class="menu" role="menu" aria-label="Match Mode" hidden><p>Match Mode</p>${[["exact", "Exact", "⌃E"], ["fuzzy", "Fuzzy", "⌃F"], ["regex", "Regex", "⌃R"], 0, ["path", "Match Path", "⌃U"], ["mcase", "Match Case", "⌃I"], ["word", "Match Whole Word", "⌃B"], 0, ["wild", "Wildcards Match Whole Name", ""]].map((m, i) => m ? `<button type="button" role="menuitem${i < 3 ? "radio" : "checkbox"}" tabindex="-1" data-m="${m[0]}" aria-checked="false"><span>${m[1]}<small>${t.menu[m[0]]}</small></span><kbd class="cut">${m[2]}</kbd></button>` : "<hr>").join("")}</div>
     <div class="look" hidden></div><div class="toast" role="status"></div>
   </div>
-  <div class="halo" aria-hidden="true" hidden></div>
-  <button type="button" class="coach" tabindex="-1" aria-hidden="true" hidden>${t.demo.once}</button>
-  <div class="under"><p id="note">${t.demo.free}</p><div class="views" role="group" aria-label="${t.viewLabel}"><span>${t.viewWord}</span>${[["table", t.views[0]], ["compact", t.views[1]], ["preview", t.views[2]], ["grid", t.views[3]]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
+  <div class="spots" aria-hidden="true"></div><div class="coach" aria-hidden="true" hidden></div>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 2l15 12.500-6.700.8 3.700 7-3 1.500-3.600-7.100L4 21.500z" fill="#111" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>
+  <p id="note">${t.demo.free}</p>
 </section>
 </div>
 

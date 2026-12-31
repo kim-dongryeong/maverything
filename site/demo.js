@@ -158,9 +158,9 @@ function draw(keep) {
   el.clear.hidden = !st.q; el.ghost.textContent = st.q; drawMode();
   $$("[data-type]", root).forEach(b => b.setAttribute("aria-pressed", b.dataset.type === st.type)); $$("[data-view]").forEach(b => b !== root && b.setAttribute("aria-pressed", b.dataset.view === st.view));
   $$("[data-key]", root).forEach(b => { const on = b.dataset.key === st.key; b.classList.toggle("on", on); b.classList.toggle("asc", on && st.asc); b.setAttribute("aria-label", b.textContent.trim() + (on ? (st.asc ? T.asc : T.desc) : "")); });
+  if (spots.n) spots.place();
 }
 const run = keep => { search(); draw(keep); };
-let tour = { on: false, place() {}, close() {} };
 function select(j) {
   if (!st.hits.length) return; st.sel = Math.max(0, Math.min(st.hits.length - 1, j)); const g = geom(), y = Math.floor(st.sel / g.c) * g.h, v = el.scroll;
   if (y < v.scrollTop) v.scrollTop = y; else if (y + g.h > v.scrollTop + v.clientHeight) v.scrollTop = y + g.h - v.clientHeight;
@@ -171,9 +171,9 @@ function closeLook() { el.look.hidden = true; }
 let tt; function toast(t) { el.toast.textContent = t; el.toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.toast.classList.remove("on"), 2200); }
 
 /* ---------- the visitor ---------- */
-let auto = { on: false, id: 0 };
+const film = { on: false, t: 0, to: 0, k: 0, j: 0, last: 0, away: false }, spots = {};
 const mine = () => { root.classList.add("touched"); };
-function take() { if (!auto.on && !root.classList.contains("ghosting")) return; auto.on = false; auto.id++; root.classList.remove("ghosting"); playState(); }
+function take() { if (!film.on && !root.classList.contains("ghosting")) return; film.on = false; root.classList.remove("ghosting"); wipe(); playState(); }
 function set(q, o = {}) { Object.assign(st, { q }, o); el.input.value = q; run(); }
 el.input.addEventListener("focus", () => { mine(); if (root.classList.contains("ghosting")) { take(); tabs(-1); el.input.select(); } });
 $(".invite", root).addEventListener("click", () => { take(); tabs(-1); set("", FRESH); el.input.focus({ preventScroll: true }); });
@@ -220,60 +220,119 @@ document.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.cl
 if (/Mac/.test(navigator.platform)) root.addEventListener("keydown", e => { if (!e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return; const k = { e: "exact", f: "fuzzy", r: "regex", u: "path", i: "mcase", b: "word" }[e.key.toLowerCase()]; if (!k) return; e.preventDefault(); e.stopPropagation(); openMenu(false); pick(k !== "exact" && st.mode === k ? "exact" : k); }, true);
 new ResizeObserver(() => st.hits && rows()).observe(el.scroll);
 
-/* ---------- the examples ---------- */
+/* ---------- the film: six examples on one clock, so it can be paused and scrubbed like a video ---------- */
+const stage = $("#try"), playBtn = $("#play"), note = $("#note"), tabEls = $$("[data-story]"), bar = $("#seek"), clock = $(".clock"), knob = $(".knob"), fills = $$(".track i"), arrow = $(".arrow"), coach = $(".coach");
 const STORY = [
   { type: T.words[0] },
-  { type: T.words[1], view: "grid" },
-  { type: "pdf" },
+  { type: T.words[1], click: [{ at: "[data-view=grid]:not(.win)", say: T.says[0], side: "left", run: () => view("grid") }] },
+  { type: "pdf", hold: 1700 },
   { type: T.words[2] },
-  { click: ["[data-type=video]", "[data-key=size]"] },
-  { type: ".zshrc" },
-];
-const tabEls = $$("[data-story]"), playBtn = $("#play"), note = $("#note");
-function tabs(n) { tabEls.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); note.textContent = n < 0 ? T.free : T.notes[n]; }
-function playState() { playBtn.setAttribute("aria-label", auto.on ? T.pause : T.play); playBtn.classList.toggle("playing", auto.on); }
-const wait = (ms, id) => new Promise((ok, no) => setTimeout(() => id === auto.id ? ok() : no(0), ms));
-async function story(n, id, quick) {
-  const s = STORY[n]; own = false; openMenu(false); tabs(n); root.classList.add("ghosting"); set("", FRESH);
-  if (quick) { if (s.type) set(s.type); if (s.view) view(s.view); if (s.click) { set("", { type: "video" }); sort("size"); } return; }
-  await wait(650, id);
-  if (s.type) for (let i = 1; i <= s.type.length; i++) { set(s.type.slice(0, i)); await wait(i < 4 ? 210 : 125, id); }
-  for (const c of s.click || []) { const b = $(c, root); b.classList.add("press"); await wait(420, id); b.classList.remove("press"); if (b.dataset.key) sort(b.dataset.key); else set("", { type: b.dataset.type }); await wait(300, id); }
-  if (s.view) { const b = $(`.views [data-view=${s.view}]`); await wait(500, id); b.classList.add("press"); await wait(350, id); b.classList.remove("press"); view(s.view); }
+  { click: [{ at: "[data-type=video]", say: T.says[1], run: () => set("", { type: "video" }), hold: 1500 }, { at: "[data-key=size]", say: T.says[2], side: "left", run: () => { sort("size"); root.classList.add("sized"); }, hold: 1400 }] },
+  { type: ".zshrc", hold: 1900 },
+].map(s => {
+  let t = 450; const ev = [], put = run => ev.push([t, run]);
+  for (let i = 1; i <= (s.type || "").length; i++) { put(() => set(s.type.slice(0, i))); t += i < 4 ? 190 : 110; }
+  for (const c of s.click || []) {
+    const b = () => $(c.at); t += 200; put(() => aim(b())); t += 750; put(() => { b().classList.add("press"); arrow.classList.add("down"); }); t += 200;
+    put(() => { b().classList.remove("press"); arrow.classList.remove("down"); c.run(); tell(b(), c.say, c.side); }); t += c.hold || 600;
+  }
+  return { ev, len: t + (s.hold || 2200) };
+});
+const START = STORY.map((s, i) => STORY.slice(0, i).reduce((a, b) => a + b.len, 0)), TOTAL = START.at(-1) + STORY.at(-1).len;
+const mmss = t => "0:" + String(Math.floor(t / 1000)).padStart(2, "0");
+function tabs(n) { tabEls.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); note.textContent = n < 0 ? T.free : T.notes[n]; slide(tabEls[Math.max(0, n)]); }
+function playState() {
+  const over = film.t >= TOTAL; playBtn.setAttribute("aria-label", film.on ? T.pause : over ? T.again : T.play); playBtn.classList.toggle("playing", film.on); playBtn.classList.toggle("over", over && !film.on);
 }
-async function play(n) { const id = ++auto.id; auto.on = true; playState(); try { for (let k = n, c = 0; c < STORY.length; k = (k + 1) % STORY.length, c++) { await story(k, id); await wait(k === 1 ? 4200 : 3600, id); } auto.on = false; root.classList.remove("ghosting"); tabs(-1); set("", FRESH); playState(); } catch (e) { if (e !== 0) throw e; } }
-tabEls.forEach((b, i) => b.addEventListener("click", async () => { tour.close(); const id = ++auto.id; auto.on = false; playState(); try { await story(i, id, calm.matches); } catch (e) { if (e !== 0) throw e; } }));
-playBtn.addEventListener("click", () => { tour.close(); if (auto.on) { auto.on = false; auto.id++; playState(); } else play(0); });
-$$("[data-try]").forEach(b => b.addEventListener("click", () => { tour.close(); take(); auto.id++; tabs(-1); root.classList.remove("ghosting"); own = false; set(b.dataset.try, FRESH); $("#try").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); el.input.focus({ preventScroll: true }); }));
-new IntersectionObserver(([e]) => { if (!e.isIntersecting && auto.on) { auto.on = false; auto.id++; playState(); auto.away = true; } else if (e.isIntersecting && auto.away) { auto.away = false; if (!auto.on) tour.open(); } }).observe(root);
-
-/* ---------- one click to try: a ring and a note on a single example, gone as soon as anything is pressed ---------- */
+function progress() {
+  fills.forEach((f, i) => f.style.transform = `scaleX(${Math.max(0, Math.min(1, (film.t - START[i]) / STORY[i].len))})`);
+  knob.style.left = film.t / TOTAL * 100 + "%"; bar.value = film.t; const s = mmss(film.t) + " / " + mmss(TOTAL); if (clock.textContent !== s) { clock.textContent = s; bar.setAttribute("aria-valuetext", s + ", " + tabEls[film.k].textContent); }
+}
+const within = (r, R) => ({ x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height });
+const below = b => b.getBoundingClientRect().top > innerHeight - 20;
+// Brings a button into view inside its own strip, never moving the page.
+function slide(b) { const p = b.parentNode, x = b.getBoundingClientRect(), y = p.getBoundingClientRect(); if (x.left < y.left + 16) p.scrollLeft += x.left - y.left - 40; else if (x.right > y.right - 16) p.scrollLeft += x.right - y.right + 40; }
+// The pointer that shows what is being pressed.
+function aim(b) {
+  slide(b); if (below(b)) return;
+  const r = within(b.getBoundingClientRect(), stage.getBoundingClientRect()), W = within(root.getBoundingClientRect(), stage.getBoundingClientRect()), go = (x, y) => arrow.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  if (arrow.hasAttribute("hidden")) { arrow.style.transition = "none"; go(W.x + W.w * .5, W.y + Math.min(W.h, 420) * .7); arrow.removeAttribute("hidden"); arrow.getBoundingClientRect(); arrow.style.transition = ""; }
+  coach.hidden = true; go(r.x + Math.min(r.w * .6, r.w - 8), r.y + r.h * .55);
+}
+function tell(b, text, side) {
+  coach.textContent = text; coach.hidden = false; const R = stage.getBoundingClientRect(), r = within(b.getBoundingClientRect(), R), W = within(root.getBoundingClientRect(), R), w = coach.offsetWidth, h = coach.offsetHeight;
+  if (below(b)) { coach.dataset.side = "none"; coach.style.transform = `translate(${Math.round(W.x + (W.w - w) / 2)}px,${Math.round(W.y + 70)}px)`; return; }
+  const x = side === "left" ? Math.max(W.x, r.x - w - 14) : Math.max(W.x, Math.min(W.x + W.w - w, r.x + r.w / 2 - w / 2)), y = side === "left" ? r.y + r.h - h : r.y + r.h + 30;
+  coach.dataset.side = side || "up"; coach.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; coach.style.setProperty("--ax", r.x + r.w / 2 - x + "px");
+}
+function wipe() { arrow.setAttribute("hidden", ""); coach.hidden = true; arrow.classList.remove("down"); root.classList.remove("sized"); $$(".press", stage).forEach(b => b.classList.remove("press")); }
+function chapter(k) { film.k = k; film.j = 0; own = false; openMenu(false); wipe(); tabs(k); root.classList.add("ghosting"); set("", FRESH); }
+function due() { const s = STORY[film.k]; while (film.j < s.ev.length && s.ev[film.j][0] <= film.t - START[film.k]) s.ev[film.j++][1](); }
+Object.assign(film, {
+  jump(t) { spots.clear(); $(".chips", root).scrollLeft = 0; film.t = Math.max(0, Math.min(TOTAL - 1, t)); let k = STORY.length - 1; while (START[k] > film.t) k--; chapter(k); due(); progress(); playState(); },
+  play(to = TOTAL) { film.on = true; film.to = to; film.last = 0; playState(); requestAnimationFrame(film.tick); },
+  stop() { film.on = false; playState(); },
+  tick(now) {
+    if (!film.on) return; const dt = film.last ? Math.min(100, now - film.last) : 0; film.last = now; film.t = Math.min(film.to, film.t + dt);
+    if (film.t >= film.to) { film.on = false; if (film.to >= TOTAL) film.finish(); else { film.t -= 1; progress(); playState(); } return; }
+    if (film.k + 1 < STORY.length && film.t >= START[film.k + 1]) chapter(film.k + 1); due(); progress(); requestAnimationFrame(film.tick);
+  },
+  // The end: everything that can be pressed is marked at once.
+  finish() { film.on = false; film.t = TOTAL; film.k = STORY.length - 1; wipe(); $(".chips", root).scrollLeft = 0; root.classList.remove("ghosting", "touched"); tabs(-1); own = false; set("", FRESH); progress(); playState(); spots.open(); },
+});
+STORY.forEach((s, i) => fills[i].parentNode.style.flexGrow = s.len); bar.max = TOTAL;
+tabEls.forEach((b, i) => b.addEventListener("click", () => { if (calm.matches) { film.stop(); film.jump(START[i] + STORY[i].len - 1); } else { film.jump(START[i]); film.play(START[i] + STORY[i].len); } }));
+playBtn.addEventListener("click", () => { if (film.on) return film.stop(); film.jump(film.t >= TOTAL ? 0 : film.t); film.play(); });
 {
-  const stage = $("#try"), box = $(".coach"), halo = $(".halo"), target = tabEls[1];
-  Object.assign(tour, {
+  let resume = null; bar.addEventListener("input", () => { const t = +bar.value; if (resume === null) resume = film.on || film.t >= TOTAL; film.on = false; film.jump(t); });
+  bar.addEventListener("change", () => { if (resume && !calm.matches) film.play(); resume = null; });
+}
+$$("[data-try]").forEach(b => b.addEventListener("click", () => { take(); spots.clear(); tabs(-1); own = false; set(b.dataset.try, FRESH); stage.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); el.input.focus({ preventScroll: true }); }));
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && film.on) { film.stop(); film.away = true; } else if (e.isIntersecting && film.away) { film.away = false; if (root.classList.contains("ghosting")) film.play(film.to); } }).observe(root);
+
+/* ---------- your turn: a ring on everything that can be pressed. The notes go at the first press, each ring when its own spot is used ---------- */
+{
+  const layer = $(".spots"), photo = () => { const h = st.hits.slice(0, small.matches ? 5 : 9), j = h.findIndex(i => kind[i] === 2); return j < 0 ? Math.max(0, h.findIndex(i => kind[i])) : j; }, look = () => { select(photo()); el.scroll.focus({ preventScroll: true }); openLook(); };
+  const all = [
+    { at: () => $(".box", root), r: 13 },
+    { at: () => modeBtn, r: 11, side: "up", go: () => openMenu(true) },
+    { at: () => $(".chips", root), r: 18, side: "right", chips: true, go: () => $("[data-type=video]", root).click() },
+    { at: () => $("[data-key=size]", root), r: 8, side: "up", go: () => $("[data-key=size]", root).click() },
+    { at: () => $(`#r${photo()} .n`, root), r: 8, side: "up", row: true, go: look },
+    { at: () => $(".views"), r: 14, side: "down", go: () => $(".views [data-view=grid]").click() },
+  ];
+  let live = [], notes = false;
+  const drop = s => { s.ring.remove(); s.label?.remove(); live = live.filter(x => x !== s); };
+  const hush = () => { if (!notes) return; notes = false; live.forEach(s => { s.label?.remove(); s.label = null; }); live.filter(s => s.row).forEach(drop); };
+  Object.defineProperties(spots, { n: { get: () => live.length }, notes: { get: () => notes } });
+  Object.assign(spots, {
     open() {
-      if (tour.on || root.classList.contains("touched")) return;
-      auto.on = false; const id = ++auto.id; playState(); if (st.q !== T.words[0]) story(0, id, true);
-      tour.on = true; stage.classList.add("touring"); box.hidden = halo.hidden = false; tour.place();
+      spots.clear(); notes = true;
+      live = all.map((s, i) => { const o = { ...s, ring: document.createElement("i") }; layer.append(o.ring); if (s.side) { const b = o.label = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.textContent = T.spots[i - 1]; b.dataset.side = s.side; b.addEventListener("click", () => { mine(); hush(); drop(o); s.go(); }); layer.append(b); } return o; });
+      spots.place();
     },
-    close() { if (!tour.on) return; tour.on = false; stage.classList.remove("touring"); box.hidden = halo.hidden = true; },
+    clear() { [...live].forEach(drop); notes = false; },
     place() {
-      if (!tour.on) return; const R = stage.getBoundingClientRect(), W = root.getBoundingClientRect(), r = target.getBoundingClientRect(), w = box.offsetWidth, mid = r.left + r.width / 2 - R.left;
-      Object.assign(halo.style, { left: r.left - R.left - 5 + "px", top: r.top - R.top - 5 + "px", width: r.width + 10 + "px", height: r.height + 10 + "px" });
-      const x = Math.max(W.left - R.left, Math.min(W.right - R.left - w, mid - w / 2)); box.style.transform = `translate(${Math.round(x)}px,${Math.round(r.bottom - R.top + 18)}px)`; box.style.setProperty("--ax", mid - x + "px");
+      if (!live.length) return; const R = stage.getBoundingClientRect(), W = within(root.getBoundingClientRect(), R);
+      for (const s of live) {
+        const t = s.at(), q = t && t.getBoundingClientRect(); s.ring.hidden = !q || !q.width; if (s.label) s.label.hidden = s.ring.hidden; if (s.ring.hidden) continue;
+        let { x, y, w, h } = within(q, R); if (s.chips) { const z = within(t.lastElementChild.getBoundingClientRect(), R); w = Math.min(z.x + z.w, W.x + W.w - 8) - x - 7; x += 7; y += 4; h -= 8; } if (s.row) w = Math.min(w, small.matches ? 230 : 300);
+        const g = s.row || s.at() === $("[data-key=size]", root) ? 0 : 3; Object.assign(s.ring.style, { left: x - g + "px", top: y - g + "px", width: w + g * 2 + "px", height: h + g * 2 + "px", borderRadius: s.r + "px" });
+        const b = s.label; if (!b) continue; const bw = b.offsetWidth, bh = b.offsetHeight; let bx = x + Math.min(w / 2, 90) - bw / 2, by = y + h + 14;
+        if (s.side === "down") by = y - bh - 14; if (s.side === "right") { bx = x + w + 17; by = y + (h - bh) / 2; if (bx + bw > W.x + W.w - 8) b.hidden = true; }
+        bx = Math.max(W.x + 4, Math.min(W.x + W.w - bw - 4, bx)); b.style.transform = `translate(${Math.round(bx)}px,${Math.round(by)}px)`; b.style.setProperty("--ax", Math.max(14, Math.min(bw - 14, x + Math.min(w / 2, 90) - bx)) + "px");
+      }
     },
   });
-  box.addEventListener("click", () => target.click());
-  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".coach")) tour.close(); }, true);
-  stage.addEventListener("focusin", e => { if (e.target !== target && e.target !== box) tour.close(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") tour.close(); });
-  addEventListener("resize", () => tour.place()); document.fonts?.ready.then(() => tour.place());
+  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".spots")) hush(); }, true);
+  stage.addEventListener("click", e => { [...live].filter(s => s.at()?.contains(e.target)).forEach(drop); }, true);
+  stage.addEventListener("focusin", e => { if (e.target.closest(".spots")) return; if (e.target === el.input) live.filter(s => s.r === 13).forEach(drop); hush(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") hush(); });
+  addEventListener("resize", () => spots.place()); el.scroll.addEventListener("scroll", hush, { passive: true }); document.fonts?.ready.then(() => spots.place());
 }
-// One example plays by itself, then it is the visitor's turn: one click.
-async function begin() { const id = ++auto.id; auto.on = true; playState(); try { await story(0, id); await wait(1500, id); tour.open(); } catch (e) { if (e !== 0) throw e; } }
 
 build(small.matches ? 80000 : 200000); st.key = "date"; run(); root.classList.add("ready");
-if (calm.matches) tour.open(); else setTimeout(() => { if (document.activeElement !== el.input) begin(); }, 500);
+progress(); if (calm.matches) film.finish(); else setTimeout(() => { if (document.activeElement !== el.input && !root.classList.contains("touched")) { film.jump(0); film.play(); } }, 500);
 setTimeout(() => { order("size"); order("size-"); }, 1500);
-window.MV = { tour, st, set, chip, sort, view, N: () => N };
+window.MV = { film, spots, STORY, START, TOTAL, st, set, chip, sort, view, N: () => N };
 })();

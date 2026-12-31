@@ -34,7 +34,7 @@ export function page(t, sample, js) {
 <link rel="alternate" hreflang="en" href="https://kimdongryeong.kr/maverything/">
 <link rel="alternate" hreflang="ko" href="https://kimdongryeong.kr/maverything/ko/">
 <link rel="alternate" hreflang="x-default" href="https://kimdongryeong.kr/maverything/">
-<link rel="icon" href="${b}docs/img/AppIcon.svg">
+<link rel="icon" href="${b}docs/img/AppIcon.png">
 <link rel="preload" href="${b}assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${b}assets/site.css">
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Maverything", operatingSystem: "macOS 14 or later", applicationCategory: "UtilitiesApplication", description: t.desc, url: t.url, image: "https://kimdongryeong.kr/maverything/assets/img/og.png", downloadUrl: "https://github.com/kim-dongryeong/maverything/releases/latest", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, author: { "@type": "Person", name: "Kim Dongryeong", url: "https://kimdongryeong.kr/" } })}</script>
@@ -44,7 +44,7 @@ ${sym}
 <a class="skip" href="#main">${t.skip}</a>
 <div class="field">
 <nav class="wrap" aria-label="${t.navLabel}">
-  <a class="brand" href="#top"><img src="${b}docs/img/AppIcon.svg" width="40" height="40" alt="">Maverything</a>
+  <a class="brand" href="#top"><img src="${b}docs/img/AppIcon.png" width="40" height="40" alt="">Maverything</a>
   <div class="links"><a href="#questions">${t.navQ}</a><a href="${t.otherHref}" hreflang="${t.otherLang}" lang="${t.otherLang}">${t.other}</a><a class="only-wide" href="https://github.com/kim-dongryeong/maverything">GitHub</a></div>
 </nav>
 <header class="wrap hero" id="top">
@@ -52,7 +52,7 @@ ${sym}
   <div class="pitch"><p>${t.lead}</p><div class="get">${cta("")}<small><span data-ver></span>${t.free}</small></div></div>
 </header>
 <section class="wrap stage" id="try" aria-label="${t.demoLabel}">
-  <div class="handson"><p><strong>${t.hands[0]}</strong> ${t.hands[1]}</p><button type="button" id="tour">${t.tourBtn}</button></div>
+  <div class="handson"><p><strong>${t.hands[0]}</strong> ${t.hands[1]}</p></div>
   <div class="stories" role="group" aria-label="${t.storyLabel}">
     <button type="button" id="play" class="playbtn" aria-label="${t.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
     ${t.stories.map((s, i) => `<button type="button" data-story="${i}" aria-pressed="false">${s}</button>`).join("")}
@@ -70,7 +70,7 @@ ${sym}
     <div class="look" hidden></div><div class="toast" role="status"></div>
   </div>
   <div class="halo" aria-hidden="true" hidden></div>
-  <div class="coach" role="group" aria-label="${t.tourBtn}" hidden><div aria-live="polite"><h3></h3><p></p></div><div class="acts"><span class="step"></span><button type="button" class="quit"></button><button type="button" class="next"></button><a class="getit" href="#get" hidden>${t.download}</a></div></div>
+  <button type="button" class="coach" tabindex="-1" aria-hidden="true" hidden>${t.demo.once}</button>
   <div class="under"><p id="note">${t.demo.free}</p><div class="views" role="group" aria-label="${t.viewLabel}"><span>${t.viewWord}</span>${[["table", t.views[0]], ["compact", t.views[1]], ["preview", t.views[2]], ["grid", t.views[3]]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
 </section>
 </div>

@@ -158,16 +158,15 @@ function draw(keep) {
   el.clear.hidden = !st.q; el.ghost.textContent = st.q; drawMode();
   $$("[data-type]", root).forEach(b => b.setAttribute("aria-pressed", b.dataset.type === st.type)); $$("[data-view]").forEach(b => b !== root && b.setAttribute("aria-pressed", b.dataset.view === st.view));
   $$("[data-key]", root).forEach(b => { const on = b.dataset.key === st.key; b.classList.toggle("on", on); b.classList.toggle("asc", on && st.asc); b.setAttribute("aria-label", b.textContent.trim() + (on ? (st.asc ? T.asc : T.desc) : "")); });
-  tour.check();
 }
 const run = keep => { search(); draw(keep); };
-let tour = { on: false, check() {}, place() {}, close() {} };
+let tour = { on: false, place() {}, close() {} };
 function select(j) {
   if (!st.hits.length) return; st.sel = Math.max(0, Math.min(st.hits.length - 1, j)); const g = geom(), y = Math.floor(st.sel / g.c) * g.h, v = el.scroll;
   if (y < v.scrollTop) v.scrollTop = y; else if (y + g.h > v.scrollTop + v.clientHeight) v.scrollTop = y + g.h - v.clientHeight;
-  rows(); pane(); v.setAttribute("aria-activedescendant", "r" + st.sel); if (!el.look.hidden) openLook(); tour.check();
+  rows(); pane(); v.setAttribute("aria-activedescendant", "r" + st.sel); if (!el.look.hidden) openLook();
 }
-function openLook() { const i = st.hits[st.sel]; if (i === undefined) return; el.look.innerHTML = `<div class="bar"><button type="button" aria-label="${T.close}"></button><strong>${esc(name[i])}</strong></div><div class="body">${paper(i)}</div>`; el.look.hidden = false; tour.check(); }
+function openLook() { const i = st.hits[st.sel]; if (i === undefined) return; el.look.innerHTML = `<div class="bar"><button type="button" aria-label="${T.close}"></button><strong>${esc(name[i])}</strong></div><div class="body">${paper(i)}</div>`; el.look.hidden = false; }
 function closeLook() { el.look.hidden = true; }
 let tt; function toast(t) { el.toast.textContent = t; el.toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.toast.classList.remove("on"), 2200); }
 
@@ -202,7 +201,7 @@ $$("[data-view]").forEach(b => b !== root && b.addEventListener("click", () => {
 const modeBtn = $(".modebtn", root), menu = $(".menu", root), items = $$("button", menu);
 const isOn = k => k in PLAIN ? st[k] : st.mode === k, off = k => k === "wild" ? st.mode !== "exact" : k === "word" ? st.mode !== "exact" : k === "mcase" && st.mode === "regex";
 function drawMode() { modeBtn.firstElementChild.textContent = { exact: "Exact", fuzzy: "Fuzzy", regex: "Regex" }[st.mode] + (st.path ? " · Path" : "") + (st.mcase ? " · Aa" : "") + (st.word ? " · W" : ""); items.forEach(b => { b.setAttribute("aria-checked", isOn(b.dataset.m)); b.setAttribute("aria-disabled", off(b.dataset.m)); }); }
-function openMenu(yes, back) { menu.hidden = !yes; modeBtn.setAttribute("aria-expanded", yes); if (yes) { take(); (items.find(b => b.getAttribute("aria-checked") === "true") || items[0]).focus({ preventScroll: true }); } else if (back) el.input.focus({ preventScroll: true }); tour.place(); }
+function openMenu(yes, back) { menu.hidden = !yes; modeBtn.setAttribute("aria-expanded", yes); if (yes) { take(); (items.find(b => b.getAttribute("aria-checked") === "true") || items[0]).focus({ preventScroll: true }); } else if (back) el.input.focus({ preventScroll: true }); }
 // Picking one explains it. With nothing of the visitor's own in the field, it also shows an example.
 let own = false;
 function pick(k) {
@@ -221,7 +220,7 @@ document.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.cl
 if (/Mac/.test(navigator.platform)) root.addEventListener("keydown", e => { if (!e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return; const k = { e: "exact", f: "fuzzy", r: "regex", u: "path", i: "mcase", b: "word" }[e.key.toLowerCase()]; if (!k) return; e.preventDefault(); e.stopPropagation(); openMenu(false); pick(k !== "exact" && st.mode === k ? "exact" : k); }, true);
 new ResizeObserver(() => st.hits && rows()).observe(el.scroll);
 
-/* ---------- the guided tour ---------- */
+/* ---------- the examples ---------- */
 const STORY = [
   { type: T.words[0] },
   { type: T.words[1], view: "grid" },
@@ -243,67 +242,34 @@ async function story(n, id, quick) {
   if (s.view) { const b = $(`.views [data-view=${s.view}]`); await wait(500, id); b.classList.add("press"); await wait(350, id); b.classList.remove("press"); view(s.view); }
 }
 async function play(n) { const id = ++auto.id; auto.on = true; playState(); try { for (let k = n, c = 0; c < STORY.length; k = (k + 1) % STORY.length, c++) { await story(k, id); await wait(k === 1 ? 4200 : 3600, id); } auto.on = false; root.classList.remove("ghosting"); tabs(-1); set("", FRESH); playState(); } catch (e) { if (e !== 0) throw e; } }
-tabEls.forEach((b, i) => b.addEventListener("click", async () => { if (tour.on && !tour.wants(i)) tour.close(); const id = ++auto.id; auto.on = false; playState(); try { await story(i, id, calm.matches); } catch (e) { if (e !== 0) throw e; } }));
+tabEls.forEach((b, i) => b.addEventListener("click", async () => { tour.close(); const id = ++auto.id; auto.on = false; playState(); try { await story(i, id, calm.matches); } catch (e) { if (e !== 0) throw e; } }));
 playBtn.addEventListener("click", () => { tour.close(); if (auto.on) { auto.on = false; auto.id++; playState(); } else play(0); });
 $$("[data-try]").forEach(b => b.addEventListener("click", () => { tour.close(); take(); auto.id++; tabs(-1); root.classList.remove("ghosting"); own = false; set(b.dataset.try, FRESH); $("#try").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); el.input.focus({ preventScroll: true }); }));
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && auto.on) { auto.on = false; auto.id++; playState(); auto.away = true; } else if (e.isIntersecting && auto.away) { auto.away = false; if (!auto.on) tour.open(); } }).observe(root);
 
-/* ---------- the tour: one thing to do at a time, done on the real controls ---------- */
+/* ---------- one click to try: a ring and a note on a single example, gone as soon as anything is pressed ---------- */
 {
-  const stage = $("#try"), box = $(".coach"), halo = $(".halo"), title = $("h3", box), say = $("p", box), step = $(".step", box), next = $(".next", box), quit = $(".quit", box), get = $(".getit", box), again = $("#tour");
-  const cell = () => $("[data-j='0']", root), fake = (b, f) => { b.classList.add("press"); setTimeout(() => { b.classList.remove("press"); f(); }, 260); };
-  const all = [
-    { at: () => $(".box", root), done: () => own && st.q.trim().length > 1, settle: 900, act: async live => { const w = T.words[1]; own = true; el.input.focus({ preventScroll: true }); for (let i = 1; i <= w.length && live(); i++) { set(w.slice(0, i)); await new Promise(r => setTimeout(r, 90)); } } },
-    { at: () => $(".views [data-view=grid]"), before: () => { if (st.view === "grid") view("table"); if (!st.hits.some((h, i) => i < 8 && scene[h])) set(T.words[1], FRESH); }, done: () => st.view === "grid", act: () => fake($(".views [data-view=grid]"), () => view("grid")) },
-    { at: cell, before: () => { st.sel = -1; el.scroll.scrollTop = 0; rows(); }, done: () => st.sel >= 0, act: () => { select(0); el.scroll.focus({ preventScroll: true }); if (small.matches) openLook(); } },
-    { key: true, at: () => $(".cell.sel,.row.sel", root) || cell(), done: () => !el.look.hidden, act: () => openLook() },
-    { at: () => $("[data-type=video]", root), before: () => { own = false; set("", FRESH); }, done: () => st.type === "video", act: () => fake($("[data-type=video]", root), () => chip("video")) },
-    { at: () => $("[data-key=size]", root), done: () => st.key === "size", act: () => fake($("[data-key=size]", root), () => sort("size")) },
-    { at: () => menu.hidden ? modeBtn : items[1], before: () => { own = false; set("", FRESH); }, done: () => st.mode === "fuzzy", act: () => { openMenu(true); setTimeout(() => { if (tour.on) { pick("fuzzy"); openMenu(false); } }, 650); } },
-    { at: () => tabEls[3], before: () => { own = false; set("", FRESH); }, done: () => st.q === T.words[2], settle: 300, act: () => tabEls[3].click() },
-  ];
-  let list = [], n = 0, id = 0, timer = 0, moving = false, finished = false;
-  const text = i => T.tour[all.indexOf(list[i])];
-  function show() {
-    const s = list[n], [h, p] = text(n); moving = false; finished = false; clearTimeout(timer);
-    box.classList.remove("done", "end"); if (s.before) s.before();
-    title.textContent = h; say.textContent = small.matches && text(n)[3] || p; step.textContent = n + 1 + " / " + list.length; next.textContent = T.doit; next.hidden = false; get.hidden = true; quit.textContent = T.quit;
-    const r = s.at()?.getBoundingClientRect(); if (r && n && (r.bottom > innerHeight - 12 || r.top < 0)) stage.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: innerHeight < 760 || (small.matches && s === all[1]) ? "end" : "start" });
-    tour.place();
-  }
+  const stage = $("#try"), box = $(".coach"), halo = $(".halo"), target = tabEls[1];
   Object.assign(tour, {
-    wants: i => list[n] === all[7] && i === 3,
-    open(from = 0) { auto.on = false; auto.id++; root.classList.remove("ghosting"); playState(); tabs(-1); own = false; set("", FRESH); list = all.filter(s => !(s.key && small.matches)); n = from; id++; tour.on = true; stage.classList.add("touring"); stage.classList.toggle("started", n > 0); box.hidden = halo.hidden = false; show(); },
-    close() { if (!tour.on) return; tour.on = false; id++; clearTimeout(timer); stage.classList.remove("touring", "started"); box.hidden = halo.hidden = true; },
-    check() {
-      if (!tour.on || finished) return; if (moving) { clearTimeout(timer); const me = id; timer = setTimeout(() => { if (me === id) forward(); }, 2600); tour.place(); return; } clearTimeout(timer); tour.place(); const s = list[n], me = id; if (!s.done()) return;
-      timer = setTimeout(() => { if (me !== id || !s.done()) return; moving = true; stage.classList.add("started"); box.classList.add("done"); say.textContent = text(n)[2]; next.textContent = T.next; tour.place(); timer = setTimeout(() => { if (me === id) forward(); }, 2600); }, s.settle || 120);
+    open() {
+      if (tour.on || root.classList.contains("touched")) return;
+      auto.on = false; const id = ++auto.id; playState(); if (st.q !== T.words[0]) story(0, id, true);
+      tour.on = true; stage.classList.add("touring"); box.hidden = halo.hidden = false; tour.place();
     },
-    // Beside the thing to press; on a phone always at the bottom of the window, so it never covers it.
+    close() { if (!tour.on) return; tour.on = false; stage.classList.remove("touring"); box.hidden = halo.hidden = true; },
     place() {
-      if (!tour.on) return; const R = stage.getBoundingClientRect(), W = root.getBoundingClientRect(), t = finished ? null : list[n].at(), r = t?.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
-      halo.hidden = !r || moving; if (r) Object.assign(halo.style, { left: r.left - R.left - 5 + "px", top: r.top - R.top - 5 + "px", width: r.width + 10 + "px", height: r.height + 10 + "px" });
-      let x, y, side = "none";
-      if (small.matches || !r) { x = small.matches ? 8 : (W.width - w) / 2; y = W.bottom - R.top - h - 10; if (!small.matches) y = W.top - R.top + (W.height - h) / 2; else if (r && !n && !moving) { y = r.bottom - R.top + 16; side = "up"; } }
-      else if (!el.look.hidden) { x = W.width - w - 12; y = W.bottom - R.top - h - 12; }
-      else if (r.top > W.bottom - 40) { x = r.left + r.width / 2 - w + 60; y = r.top - R.top - h - 20; side = "down"; }
-      else if (moving) { x = W.width - w - 26; y = W.bottom - R.top - h - 40; }
-      else { x = r.left + r.width / 2 - W.left - (r.width > 500 ? 40 : 60); y = r.bottom - R.top + 20; side = "up"; if (!menu.hidden) { x = r.left - W.left - w - 22; y = r.top - R.top - 14; side = "right"; } }
-      x = Math.max(8, Math.min(W.width - w - 8, x)); box.dataset.side = side; box.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
-      if (r) box.style.setProperty("--ax", Math.max(22, Math.min(w - 22, r.left + Math.min(r.width / 2, 200) - W.left - x)) + "px");
+      if (!tour.on) return; const R = stage.getBoundingClientRect(), W = root.getBoundingClientRect(), r = target.getBoundingClientRect(), w = box.offsetWidth, mid = r.left + r.width / 2 - R.left;
+      Object.assign(halo.style, { left: r.left - R.left - 5 + "px", top: r.top - R.top - 5 + "px", width: r.width + 10 + "px", height: r.height + 10 + "px" });
+      const x = Math.max(W.left - R.left, Math.min(W.right - R.left - w, mid - w / 2)); box.style.transform = `translate(${Math.round(x)}px,${Math.round(r.bottom - R.top + 18)}px)`; box.style.setProperty("--ax", mid - x + "px");
     },
   });
-  function forward() {
-    clearTimeout(timer); id++; closeLook(); if (n + 1 < list.length) { n++; show(); return; }
-    finished = true; moving = false; box.classList.remove("done"); box.classList.add("end"); title.textContent = T.tourEnd[0]; say.textContent = T.tourEnd[1]; step.textContent = ""; next.hidden = true; get.hidden = false; quit.textContent = T.stay; get.href = small.matches ? "#get" : $("[data-dl]").href; tour.place();
-  }
-  next.addEventListener("click", () => { mine(); stage.classList.add("started"); if (moving) return forward(); const me = id; list[n].act(() => me === id); });
-  quit.addEventListener("click", () => { tour.close(); mine(); });
-  again.addEventListener("click", () => { mine(); tour.open(); stage.classList.add("started"); stage.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && tour.on && el.look.hidden && menu.hidden) { tour.close(); mine(); } });
-  addEventListener("resize", () => tour.place()); el.scroll.addEventListener("scroll", () => tour.place(), { passive: true });
+  box.addEventListener("click", () => target.click());
+  stage.addEventListener("pointerdown", e => { if (!e.target.closest(".coach")) tour.close(); }, true);
+  stage.addEventListener("focusin", e => { if (e.target !== target && e.target !== box) tour.close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") tour.close(); });
+  addEventListener("resize", () => tour.place()); document.fonts?.ready.then(() => tour.place());
 }
-// One example plays by itself, then it is the visitor's turn.
+// One example plays by itself, then it is the visitor's turn: one click.
 async function begin() { const id = ++auto.id; auto.on = true; playState(); try { await story(0, id); await wait(1500, id); tour.open(); } catch (e) { if (e !== 0) throw e; } }
 
 build(small.matches ? 80000 : 200000); st.key = "date"; run(); root.classList.add("ready");

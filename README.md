@@ -1,7 +1,7 @@
 # Maverything
 
 <p align="center">
-  <img src="docs/img/AppIcon.svg" alt="Maverything app icon" width="96" height="96">
+  <img src="docs/img/AppIcon.png" alt="Maverything app icon" width="96" height="96">
 </p>
 
 <h3 align="center">Find any file on your Mac as you type.</h3>

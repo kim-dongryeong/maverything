@@ -58,13 +58,13 @@ export const compare = (p, v) => `<!DOCTYPE html>
 <meta name="theme-color" content="#c9f55c">
 <link rel="canonical" href="${url(p)}">
 ${pages.map(q => `<link rel="alternate" hreflang="${q.lang}" href="${url(q)}">`).join("\n")}
-<link rel="icon" href="${p.base}docs/img/AppIcon.svg">
+<link rel="icon" href="${p.base}docs/img/AppIcon.png">
 <link rel="preload" href="${p.base}assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${p.base}assets/site.css?v=${v}">
 </head>
 <body class="guide">
 <div class="field"><nav class="wrap" aria-label="Site">
-  <a class="brand" href="${p.home}" aria-label="${p.nav}"><img src="${p.base}docs/img/AppIcon.svg" width="40" height="40" alt="">Maverything</a>
+  <a class="brand" href="${p.home}" aria-label="${p.nav}"><img src="${p.base}docs/img/AppIcon.png" width="40" height="40" alt="">Maverything</a>
   <div class="links"><a href="${p.otherHref}" hreflang="${p.otherLang}" lang="${p.otherLang}">${p.other}</a></div>
 </nav>
 <header class="wrap ghead"><h1>${p.h1}</h1><p>${p.lead}</p></header></div>

@@ -326,11 +326,13 @@ packaging/agent-skill/maverything-search/
 
 ## Compared with Other Tools
 
+Looking for Everything on a Mac? [This page](https://kimdongryeong.kr/maverything/everything-for-mac/) compares five apps, including when another one suits you better.
+
 | Tool | Difference |
 |---|---|
 | Spotlight | ranks a curated content index and omits many hidden/system locations |
 | Find Any File | thorough live file-system search, but searches take seconds |
-| Cling / Cardinal | polished Everything-inspired macOS apps; Maverything's emphasis is free, hidden/system coverage, CLI, and MCP |
+| Cling / Cardinal | polished Everything-inspired macOS apps; Cling adds typo-tolerant search with a paid tier, Cardinal is open source, Maverything lists system files for free |
 | `find` / `mdfind` | scriptable, but not a live, sorted, app-wide RAM index |
 
 ## Project Status

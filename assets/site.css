@@ -168,3 +168,15 @@ footer{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;p
   .asks button{flex-direction:column;align-items:flex-start;gap:8px;text-align:left}pre{font-size:14px}}
 @media(max-width:350px){.links{gap:12px;font-size:14px}.brand{font-size:18px;gap:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+
+/* the comparison page */
+.guide .ghead{padding-block:clamp(36px,6vw,80px) clamp(40px,6vw,76px)}.ghead h1{max-width:14em;font-size:clamp(38px,5.2vw,70px)}.ghead p{margin-top:22px;font-size:20px;max-width:62ch;color:var(--ink-2)}
+.guide main section{padding-block:clamp(44px,6vw,76px)}.guide main section+section{padding-top:0}
+.prose h2{font-size:clamp(27px,3.1vw,40px);margin-top:56px}.prose h2:first-child{margin-top:0}.prose p{margin-top:14px;max-width:66ch;color:var(--soft);font-size:19px}
+.cmp{margin-top:0}.cmp :is(th,td){text-align:left;vertical-align:top;border-color:var(--line);padding:20px 28px 20px 0;font:400 17px/1.45 var(--body);color:var(--text);width:auto;display:table-cell}.cmp td:last-child{color:var(--text)}
+.cmp thead th{color:var(--soft);padding-block:0 12px;font-size:16px}.cmp tbody th{font:700 23px/1.2 var(--display);white-space:nowrap}.cmp td:last-child{width:42%;padding-right:0}
+.cmp.two{max-width:760px;margin-top:28px}.cmp.two :is(th,td){padding-block:13px}.cmp.two td:last-child{width:auto}.cmp.two code{font-size:17px;font-weight:500}
+.gend p{margin-top:16px;font-size:19px}.both{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px!important}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.guide .btn{padding-left:26px}
+@media(hover:hover){.btn.line:hover{background:rgb(6 43 35/.1)}}
+.guide footer p{max-width:80ch;font-size:15px}
+@media(max-width:720px){.cmp:not(.two) :is(thead){display:none}.cmp:not(.two) :is(tbody,tr,th,td){display:block;width:auto!important;border:0;padding:0}.cmp:not(.two) tr{border-top:1px solid var(--line);padding:22px 0}.cmp:not(.two) td{margin-top:10px}.cmp:not(.two) td::before{content:attr(data-l);display:block;font-size:14px;color:var(--soft)}.cmp.two :is(th,td){font-size:16px;padding-right:16px}.cmp.two code{font-size:15px}}

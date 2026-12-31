@@ -112,7 +112,7 @@ ${sym}
   <ol>${t.steps.map(s => `<li>${s}</li>`).join("")}</ol>
   <div class="brew">${code(t.brew, `brew tap kim-dongryeong/maverything https://github.com/kim-dongryeong/maverything\nbrew trust --cask kim-dongryeong/maverything/maverything\nbrew install --cask kim-dongryeong/maverything/maverything`)}</div>
 </section>
-<footer class="wrap"><p>${t.madeBy}</p><p class="flinks"><a href="https://github.com/kim-dongryeong/maverything#readme">${t.f[0]}</a><a href="https://github.com/kim-dongryeong/maverything/releases">${t.f[1]}</a><a href="https://github.com/kim-dongryeong/maverything/issues">${t.f[2]}</a><a href="${b}EULA.html">${t.f[3]}</a></p></footer></div>
+<footer class="wrap"><p>${t.madeBy}</p><p class="flinks"><a href="https://github.com/kim-dongryeong/maverything#readme">${t.f[0]}</a><a href="https://github.com/kim-dongryeong/maverything/releases">${t.f[1]}</a><a href="https://github.com/kim-dongryeong/maverything/issues">${t.f[2]}</a><a href="${b}EULA.html">${t.f[3]}</a><a href="everything-for-mac/">${t.f[4]}</a></p></footer></div>
 <script>
 window.MV_TEXT = Object.assign(${JSON.stringify(t.demo)}, { base: ${JSON.stringify(b)}, files: n => ${JSON.stringify(t.demoFiles)}.replace("#", n), results: (s, n) => n === 1 ? ${JSON.stringify(t.demoOne)} : ${JSON.stringify(t.demoMany)}.replace("#", s) });
 </script>

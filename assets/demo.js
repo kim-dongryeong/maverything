@@ -176,7 +176,7 @@ const STORY = [
   { type: T.words[0] },
   { type: T.words[1], view: "grid" },
   { type: "pdf" },
-  { click: ["size"] },
+  { click: ["[data-type=files]", "[data-key=size]"] },
   { type: ".zshrc" },
 ];
 const tabEls = $$("[data-story]"), playBtn = $("#play"), note = $("#note");
@@ -185,10 +185,10 @@ function playState() { playBtn.setAttribute("aria-label", auto.on ? T.pause : T.
 const wait = (ms, id) => new Promise((ok, no) => setTimeout(() => id === auto.id ? ok() : no(0), ms));
 async function story(n, id, quick) {
   const s = STORY[n]; tabs(n); root.classList.add("ghosting"); set("", { type: "all", key: "date", asc: false, view: "table" });
-  if (quick) { if (s.type) set(s.type); if (s.view) view(s.view); if (s.click) sort("size"); return; }
+  if (quick) { if (s.type) set(s.type); if (s.view) view(s.view); if (s.click) { set("", { type: "files" }); sort("size"); } return; }
   await wait(650, id);
   if (s.type) for (let i = 1; i <= s.type.length; i++) { set(s.type.slice(0, i)); await wait(i < 4 ? 210 : 125, id); }
-  for (const c of s.click || []) { const b = $(`[data-key=${c}]`, root); b.classList.add("press"); await wait(420, id); b.classList.remove("press"); sort(c); }
+  for (const c of s.click || []) { const b = $(c, root); b.classList.add("press"); await wait(420, id); b.classList.remove("press"); if (b.dataset.key) sort(b.dataset.key); else set("", { type: b.dataset.type }); await wait(300, id); }
   if (s.view) { const b = $(`.views [data-view=${s.view}]`); await wait(500, id); b.classList.add("press"); await wait(350, id); b.classList.remove("press"); view(s.view); }
 }
 async function play(n) { const id = ++auto.id; auto.on = true; playState(); try { for (let k = n, c = 0; c < STORY.length; k = (k + 1) % STORY.length, c++) { await story(k, id); await wait(k === 1 ? 4200 : 3600, id); } await story(0, id); auto.on = false; playState(); } catch (e) { if (e !== 0) throw e; } }

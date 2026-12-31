@@ -52,7 +52,7 @@ ${sym}
   <div class="pitch"><p>${t.lead}</p><div class="get">${cta("")}<small><span data-ver></span>${t.free}</small></div></div>
 </header>
 <section class="wrap stage" id="try" aria-label="${t.demoLabel}">
-  <p class="handson"><strong>${t.hands[0]}</strong> ${t.hands[1]}</p>
+  <div class="handson"><p><strong>${t.hands[0]}</strong> ${t.hands[1]}</p><button type="button" id="tour">${t.tourBtn}</button></div>
   <div class="stories" role="group" aria-label="${t.storyLabel}">
     <button type="button" id="play" class="playbtn" aria-label="${t.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
     ${t.stories.map((s, i) => `<button type="button" data-story="${i}" aria-pressed="false">${s}</button>`).join("")}
@@ -69,6 +69,8 @@ ${sym}
     <div class="menu" role="menu" aria-label="Match Mode" hidden><p>Match Mode</p>${[["exact", "Exact", "⌃E"], ["fuzzy", "Fuzzy", "⌃F"], ["regex", "Regex", "⌃R"], 0, ["path", "Match Path", "⌃U"], ["mcase", "Match Case", "⌃I"], ["word", "Match Whole Word", "⌃B"], 0, ["wild", "Wildcards Match Whole Name", ""]].map((m, i) => m ? `<button type="button" role="menuitem${i < 3 ? "radio" : "checkbox"}" tabindex="-1" data-m="${m[0]}" aria-checked="false"><span>${m[1]}<small>${t.menu[m[0]]}</small></span><kbd class="cut">${m[2]}</kbd></button>` : "<hr>").join("")}</div>
     <div class="look" hidden></div><div class="toast" role="status"></div>
   </div>
+  <div class="halo" aria-hidden="true" hidden></div>
+  <div class="coach" role="group" aria-label="${t.tourBtn}" hidden><div aria-live="polite"><h3></h3><p></p></div><div class="acts"><span class="step"></span><button type="button" class="quit"></button><button type="button" class="next"></button><a class="getit" href="#get" hidden>${t.download}</a></div></div>
   <div class="under"><p id="note">${t.demo.free}</p><div class="views" role="group" aria-label="${t.viewLabel}"><span>${t.viewWord}</span>${[["table", t.views[0]], ["compact", t.views[1]], ["preview", t.views[2]], ["grid", t.views[3]]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
 </section>
 </div>

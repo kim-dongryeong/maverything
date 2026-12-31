@@ -3,13 +3,13 @@
 (() => {
 const T = window.MV_TEXT, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = $("#demo"); if (!root) return;
-const CURATED = [["Documents/Invoices/2025/Invoice 2025-07 Studio North.pdf",28415,1753320300],["Documents/Invoices/2025/Invoice 2025-08 Studio North.pdf",27933,1755673560],["Documents/Invoices/2025/Invoice 2025-09 Studio North.pdf",27378,1758265980],["Documents/Invoices/2025/Invoice 2025-10 Studio North.pdf",27721,1761368640],["Documents/Invoices/2025/Invoice 2025-11 Studio North.pdf",28712,1764219780],["Documents/Invoices/2025/Invoice 2025-12 Studio North.pdf",28375,1766198400],["Documents/Invoices/2026/Invoice 2026-01 Studio North.pdf",27985,1768811820],["Documents/Invoices/2026/Invoice 2026-02 Studio North.pdf",28765,1771716900],["Documents/Invoices/2026/Invoice 2026-03 Studio North.pdf",28228,1774242540],["Documents/Invoices/2026/Invoice 2026-04 Studio North.pdf",28467,1776930720],["Documents/Invoices/2026/Invoice 2026-05 Studio North.pdf",28394,1779266160],["Documents/Invoices/2026/Invoice 2026-06 Studio North.pdf",28518,1782261300],["Documents/Invoices/2026/Invoice 2026-07 Studio North.pdf",28153,1784448780],["Documents/Invoices/2026/Invoice 2026-08 Studio North.pdf",27845,1787809740],["Documents/Invoices/2026/Invoice 2026-09 Studio North.pdf",27734,1790396340],["Documents/Invoices/2026/Invoice 2026-10 Studio North.pdf",27727,1792579740],["Documents/Invoices/2026/Invoice 2026-11 Studio North.pdf",28793,1795419060],["Documents/Invoices/2026/Invoice 2026-12 Studio North.pdf",28971,1798256280],["Documents/Invoices/Invoice tracker 2026.xlsx",48910,1798417920],["Documents/Invoices/Invoice template.docx",37822,1748923740],["Downloads/Invoice (1).pdf",91557,1797051720],["Downloads/Invoice (2).pdf",89398,1797036480],["Downloads/invoice_2026_hosting.pdf",63195,1796271660],["Documents/Clients/Harbor Cafe/Harbor Cafe invoice 2026-Q3.pdf",136844,1791189060],["Documents/Clients/Maple Books/Maple Books invoice 2026-Q2.pdf",126431,1782972240],["Documents/Clients/Harbor Cafe/Harbor Cafe menu v3.pdf",870329,1789356600],["Documents/Clients/Harbor Cafe/Harbor Cafe logo.svg",14534,1788048180],["Documents/Clients/Harbor Cafe/Harbor Cafe contract signed.pdf",423861,1787283660],["Documents/Clients/Maple Books/Maple Books poster final.pdf",5307432,1781776320],["Documents/Clients/Maple Books/Maple Books poster final FINAL.pdf",5479888,1781951040],["Documents/Clients/Maple Books/Maple Books brief.docx",60962,1778472060],["Documents/Home/Lease 2026.pdf",1525606,1772338200],["Documents/Home/Home insurance 2026.pdf",694613,1770789780],["Documents/Home/Electricity bill November.pdf",218115,1796353680],["Documents/Home/Floor plan.pdf",1007624,1739769900],["Documents/Home/Passport scan.pdf",1926722,1715234700],["Documents/Home/Vaccination record.pdf",313208,1759383300],["Documents/Work/Resume 2026.pdf",187630,1794189120],["Documents/Work/Resume 2026.docx",43540,1794208620],["Documents/Work/Cover letter.docx",32475,1794199380],["Documents/Work/Quarterly report Q4.pptx",9784110,1798510140],["Documents/Work/Quarterly report Q3.pptx",9407027,1790730840],["Documents/Work/Budget 2027.xlsx",96079,1798587060],["Documents/Work/Budget 2026.xlsx",88932,1767662160],["Documents/Work/Meeting notes December.md",9235,1798593960],["Documents/Work/Meeting notes November.md",12154,1795768560],["Documents/Work/Team photo.jpg",4079670,1792115040],["Documents/Taxes/Tax return 2025.pdf",786467,1779612060],["Documents/Taxes/Tax return 2024.pdf",778022,1747870140],["Documents/Taxes/Receipts 2026.zip",49532327,1797760260],["Documents/Recipes/Kimchi stew.md",4069,1768800300],["Documents/Recipes/Banana bread.md",3053,1775112000],["Documents/Recipes/Grandma's dumplings.pdf",653342,1726452240],["Downloads/boarding-pass-ICN-KEF.pdf",140004,1798524600],["Downloads/hotel confirmation Reykjavik.pdf",97957,1798358580],["Downloads/concert tickets.pdf",338662,1798445340],["Downloads/headphones manual.pdf",4078871,1798259940],["Downloads/museum map.pdf",2236070,1798166340],["Downloads/font-pack.zip",19356504,1798103760],["Downloads/Podcast editor 4.2.dmg",190168607,1796026980],["Downloads/Screenshot tool.dmg",24763059,1791420840],["Downloads/drone footage raw.zip",6629084072,1786516200],["Downloads/old laptop backup.zip",22889887524,1762128540],["Downloads/IMG_4821.jpg",3432458,1798433220],["Downloads/IMG_4822.jpg",3690012,1798452600],["Movies/Iceland/Glacier hike 4K.mov",9383276096,1788489180],["Movies/Iceland/Waterfall timelapse.mov",3337235471,1788604440],["Movies/Wedding/Ceremony full.mp4",15379627098,1749885540],["Movies/Wedding/First dance.mp4",2006830656,1749861840],["Movies/Screen recordings/Demo take 1.mov",923193396,1796973780],["Movies/Screen recordings/Demo take 2.mov",916341232,1796964540],["Movies/Birthday surprise.mp4",757882621,1776844140],["Music/Demos/Piano sketch 3.wav",49692114,1785316440],["Music/Demos/Piano sketch 2.wav",44452269,1784602260],["Music/Demos/Guitar loop.aiff",40558554,1782798420],["Music/Voice memos/Idea for the chorus.m4a",1944757,1797647580],["Music/Voice memos/Interview with Mina.m4a",64509772,1794996060],["Desktop/Screenshot 2026-12-30 at 09.41.12.png",1251412,1798601400],["Desktop/Screenshot 2026-12-29 at 17.03.55.png",925802,1798540680],["Desktop/Screenshot 2026-12-22 at 11.20.08.png",2154243,1797922260],["Desktop/To do.txt",998,1798604580],[".zshrc",4088,1793578440],[".gitconfig",1022,1772943180],[".ssh/config",993,1771059180],[".config/ghostty/config",2084,1792401720],["Library/Fonts/Harbor Sans.otf",115793,1788051180],["Library/Application Support/Notes backup/notes.sqlite",87211206,1798609800],["Library/Preferences/com.apple.finder.plist",23053,1798597800],["Projects/website/index.html",18582,1797573000],["Projects/website/styles.css",25233,1797555060],["Projects/website/package.json",2043,1796120700],["Projects/website/README.md",5189,1796119500],["Projects/website/.env",994,1796087280],["Projects/weather-app/README.md",7153,1789981020],["Projects/weather-app/package.json",2061,1789981740],["Projects/weather-app/main.swift",11370,1790065800],["Projects/photo-sorter/sort.py",9242,1777954140],["Projects/photo-sorter/README.md",2982,1777942860],["Pictures/Japan/Kamakura sunset.jpg",4198296,1775904060,"sunset-1"],["Pictures/Japan/Enoshima sunset.jpg",3907158,1775991540,"sunset-3"],["Pictures/Portugal/Sunset over Lagos.jpg",4816075,1780368720,"sunset-7"],["Pictures/Portugal/Sunset from the boat.jpg",4126048,1780442160,"sunset-2"],["Pictures/Iceland/Midnight sunset.jpg",4992962,1788678900,"sunset-6"],["Pictures/Home/Balcony sunset.jpg",3388192,1792469760,"sunset-5"],["Pictures/Home/Sunset walk.jpg",3882008,1794099780,"sunset-4"],["Projects/website/assets/sunset-hero.jpg",909072,1797569820,"sunset-8"],["Pictures/Iceland/Northern lights.jpg",5349083,1788771120,"aurora-1"],["Pictures/Iceland/Northern lights 2.jpg",5248323,1788760320,"aurora-2"],["Pictures/Iceland/Vestrahorn.jpg",5437563,1788851280,"mountain-3"],["Pictures/Switzerland/Alps morning.jpg",4872703,1754206320,"mountain-1"],["Pictures/Switzerland/Alps ridge.jpg",4721291,1754290140,"mountain-2"],["Pictures/Portugal/Beach day.jpg",3961047,1780357740,"beach-1"],["Pictures/Jeju/Hyeopjae beach.jpg",4089485,1784941740,"beach-2"],["Pictures/Jeju/Beach at dusk.jpg",3698891,1785060420,"beach-3"],["Pictures/Seoul/Seoul at night.jpg",4510560,1778992980,"city-1"],["Pictures/Seoul/Rooftop view.jpg",4478302,1779089400,"city-2"],["Pictures/Morocco/Sahara dunes.jpg",4008047,1741740960,"desert-1"],["Pictures/Hikes/Foggy forest.jpg",4142204,1790993520,"forest-1"],["Pictures/Hikes/Autumn forest.jpg",4288459,1793406720,"forest-2"],["Pictures/Hikes/Milky way.jpg",5869965,1786664880,"stars-1"]];
+const CURATED = [["Documents/Invoices/2025/Invoice 2025-07 Studio North.pdf",28415,1753320300],["Documents/Invoices/2025/Invoice 2025-08 Studio North.pdf",27933,1755673560],["Documents/Invoices/2025/Invoice 2025-09 Studio North.pdf",27378,1758265980],["Documents/Invoices/2025/Invoice 2025-10 Studio North.pdf",27721,1761368640],["Documents/Invoices/2025/Invoice 2025-11 Studio North.pdf",28712,1764219780],["Documents/Invoices/2025/Invoice 2025-12 Studio North.pdf",28375,1766198400],["Documents/Invoices/2026/Invoice 2026-01 Studio North.pdf",27985,1768811820],["Documents/Invoices/2026/Invoice 2026-02 Studio North.pdf",28765,1771716900],["Documents/Invoices/2026/Invoice 2026-03 Studio North.pdf",28228,1774242540],["Documents/Invoices/2026/Invoice 2026-04 Studio North.pdf",28467,1776930720],["Documents/Invoices/2026/Invoice 2026-05 Studio North.pdf",28394,1779266160],["Documents/Invoices/2026/Invoice 2026-06 Studio North.pdf",28518,1782261300],["Documents/Invoices/2026/Invoice 2026-07 Studio North.pdf",28153,1784448780],["Documents/Invoices/2026/Invoice 2026-08 Studio North.pdf",27845,1787809740],["Documents/Invoices/2026/Invoice 2026-09 Studio North.pdf",27734,1790396340],["Documents/Invoices/2026/Invoice 2026-10 Studio North.pdf",27727,1792579740],["Documents/Invoices/2026/Invoice 2026-11 Studio North.pdf",28793,1795419060],["Documents/Invoices/2026/Invoice 2026-12 Studio North.pdf",28971,1798256280],["Documents/Invoices/Invoice tracker 2026.xlsx",48910,1798417920],["Documents/Invoices/Invoice template.docx",37822,1748923740],["Downloads/Invoice (1).pdf",91557,1797051720],["Downloads/Invoice (2).pdf",89398,1797036480],["Downloads/invoice_2026_hosting.pdf",63195,1796271660],["Documents/Clients/Harbor Cafe/Harbor Cafe invoice 2026-Q3.pdf",136844,1791189060],["Documents/Clients/Maple Books/Maple Books invoice 2026-Q2.pdf",126431,1782972240],["Documents/Clients/Harbor Cafe/Harbor Cafe menu v3.pdf",870329,1789356600],["Documents/Clients/Harbor Cafe/Harbor Cafe logo.svg",14534,1788048180],["Documents/Clients/Harbor Cafe/Harbor Cafe contract signed.pdf",423861,1787283660],["Documents/Clients/Maple Books/Maple Books poster final.pdf",5307432,1781776320],["Documents/Clients/Maple Books/Maple Books poster final FINAL.pdf",5479888,1781951040],["Documents/Clients/Maple Books/Maple Books brief.docx",60962,1778472060],["Documents/Home/Lease 2026.pdf",1525606,1772338200],["Documents/Home/Home insurance 2026.pdf",694613,1770789780],["Documents/Home/Electricity bill November.pdf",218115,1796353680],["Documents/Home/Floor plan.pdf",1007624,1739769900],["Documents/Home/Passport scan.pdf",1926722,1715234700],["Documents/Home/Vaccination record.pdf",313208,1759383300],["Documents/Work/Resume 2026.pdf",187630,1794189120],["Documents/Work/Resume 2026.docx",43540,1794208620],["Documents/Work/Cover letter.docx",32475,1794199380],["Documents/Work/Quarterly report Q4.pptx",9784110,1798510140],["Documents/Work/Quarterly report Q3.pptx",9407027,1790730840],["Documents/Work/Budget 2027.xlsx",96079,1798587060],["Documents/Work/Budget 2026.xlsx",88932,1767662160],["Documents/Work/Meeting notes December.md",9235,1798593960],["Documents/Work/Meeting notes November.md",12154,1795768560],["Documents/Work/Team photo.jpg",4079670,1792115040],["Documents/Taxes/Tax return 2025.pdf",786467,1779612060],["Documents/Taxes/Tax return 2024.pdf",778022,1747870140],["Documents/Taxes/Receipts 2026.zip",49532327,1797760260],["Documents/Recipes/Kimchi stew.md",4069,1768800300],["Documents/Recipes/Banana bread.md",3053,1775112000],["Documents/Recipes/Grandma's dumplings.pdf",653342,1726452240],["Downloads/boarding-pass-ICN-KEF.pdf",140004,1798524600],["Downloads/hotel confirmation Reykjavik.pdf",97957,1798358580],["Downloads/concert tickets.pdf",338662,1798445340],["Downloads/headphones manual.pdf",4078871,1798259940],["Downloads/museum map.pdf",2236070,1798166340],["Downloads/font-pack.zip",19356504,1798103760],["Downloads/Podcast editor 4.2.dmg",190168607,1796026980],["Downloads/Screenshot tool.dmg",24763059,1791420840],["Downloads/drone footage raw.zip",6629084072,1786516200],["Downloads/old laptop backup.zip",22889887524,1762128540],["Downloads/IMG_4821.jpg",3432458,1798433220],["Downloads/IMG_4822.jpg",3690012,1798452600],["Movies/Iceland/Glacier hike 4K.mov",9383276096,1788489180],["Movies/Iceland/Waterfall timelapse.mov",3337235471,1788604440],["Movies/Wedding/Ceremony full.mp4",15379627098,1749885540],["Movies/Wedding/First dance.mp4",2006830656,1749861840],["Movies/Screen recordings/Demo take 1.mov",923193396,1796973780],["Movies/Screen recordings/Demo take 2.mov",916341232,1796964540],["Movies/Birthday surprise.mp4",757882621,1776844140],["Music/Demos/Piano sketch 3.wav",49692114,1785316440],["Music/Demos/Piano sketch 2.wav",44452269,1784602260],["Music/Demos/Guitar loop.aiff",40558554,1782798420],["Music/Voice memos/Idea for the chorus.m4a",1944757,1797647580],["Music/Voice memos/Interview with Mina.m4a",64509772,1794996060],["Desktop/Screenshot 2026-12-30 at 09.41.12.png",1251412,1798601400],["Desktop/Screenshot 2026-12-29 at 17.03.55.png",925802,1798540680],["Desktop/Screenshot 2026-12-22 at 11.20.08.png",2154243,1797922260],["Desktop/To do.txt",998,1798604580],[".zshrc",4088,1793578440],[".gitconfig",1022,1772943180],[".ssh/config",993,1771059180],[".config/ghostty/config",2084,1792401720],["Library/Fonts/Harbor Sans.otf",115793,1788051180],["Library/Application Support/Notes backup/notes.sqlite",87211206,1798609800],["Library/Preferences/com.apple.finder.plist",23053,1798597800],["Projects/website/index.html",18582,1797573000],["Projects/website/styles.css",25233,1797555060],["Projects/website/package.json",2043,1796120700],["Projects/website/README.md",5189,1796119500],["Projects/website/.env",994,1796087280],["Projects/weather-app/README.md",7153,1789981020],["Projects/weather-app/package.json",2061,1789981740],["Projects/weather-app/main.swift",11370,1790065800],["Projects/photo-sorter/sort.py",9242,1777954140],["Projects/photo-sorter/README.md",2982,1777942860],["Pictures/Japan/Kamakura sunset.jpg",4198296,1775904060,"sunset-1"],["Pictures/Japan/Enoshima sunset.jpg",3907158,1775991540,"sunset-3"],["Pictures/Portugal/Sunset over Lagos.jpg",4816075,1780368720,"sunset-7"],["Pictures/Portugal/Sunset from the boat.jpg",4126048,1780442160,"sunset-2"],["Pictures/Iceland/Midnight sunset.jpg",4992962,1788678900,"sunset-6"],["Pictures/Home/Balcony sunset.jpg",3388192,1792469760,"sunset-5"],["Pictures/Home/Sunset walk.jpg",3882008,1794099780,"sunset-4"],["Projects/website/assets/sunset-hero.jpg",909072,1797569820,"sunset-8"],["Pictures/Iceland/Northern lights.jpg",5349083,1788771120,"aurora-1"],["Pictures/Iceland/Northern lights 2.jpg",5248323,1788760320,"aurora-2"],["Pictures/Iceland/Vestrahorn.jpg",5437563,1788851280,"mountain-3"],["Pictures/Switzerland/Alps morning.jpg",4872703,1754206320,"mountain-1"],["Pictures/Switzerland/Alps ridge.jpg",4721291,1754290140,"mountain-2"],["Pictures/Portugal/Beach day.jpg",3961047,1780357740,"beach-1"],["Pictures/Jeju/Hyeopjae beach.jpg",4089485,1784941740,"beach-2"],["Pictures/Jeju/Beach at dusk.jpg",3698891,1785060420,"beach-3"],["Pictures/Seoul/Seoul at night.jpg",4510560,1778992980,"city-1"],["Pictures/Seoul/Rooftop view.jpg",4478302,1779089400,"city-2"],["Pictures/Morocco/Sahara dunes.jpg",4008047,1741740960,"desert-1"],["Pictures/Hikes/Foggy forest.jpg",4142204,1790993520,"forest-1"],["Pictures/Hikes/Autumn forest.jpg",4288459,1793406720,"forest-2"],["Pictures/Hikes/Milky way.jpg",5869965,1786664880,"stars-1"],["Library/CloudStorage/GoogleDrive-alex@example.com/My Drive/Kyoto trip/Kyoto itinerary.gdoc",176,1798210000],["Library/CloudStorage/GoogleDrive-alex@example.com/My Drive/Kyoto trip/Kyoto restaurants.gsheet",176,1798050000],["Library/CloudStorage/GoogleDrive-alex@example.com/My Drive/Kyoto trip/Kyoto train tickets.pdf",412000,1797900000],["Library/Mobile Documents/com~apple~CloudDocs/Travel/Kyoto packing list.pages",231000,1797700000],["Library/CloudStorage/OneDrive-Personal/Money/Kyoto budget.xlsx",48200,1797480000],["Library/CloudStorage/GoogleDrive-alex@example.com/My Drive/Shared/Team handbook.gdoc",176,1795300000],["Library/CloudStorage/GoogleDrive-alex@example.com/My Drive/Shared/Logo files.zip",38400000,1793100000],["Library/CloudStorage/OneDrive-Personal/School/Biology notes.docx",884000,1789300000],["Library/Mobile Documents/com~apple~CloudDocs/Scans/Birth certificate.pdf",1900000,1783300000]];
 // Korean names for the Korean page, so the demo reads like a Mac here.
 const RENAME = T.rename || []; for (const c of CURATED) { const i = c[0].lastIndexOf("/") + 1; let n = c[0].slice(i); for (const [a, b] of RENAME) n = n.replace(a, b); c[0] = c[0].slice(0, i) + n; }
 const small = matchMedia("(max-width: 720px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
 const KIND = { folder: 0, doc: 1, image: 2, audio: 3, video: 4, archive: 5, app: 6, other: 7 };
 const EXT = {};
-for (const [k, l] of Object.entries({ doc: "pdf doc docx xls xlsx ppt pptx txt md rtf pages numbers key csv", image: "jpg jpeg png gif heic webp svg tiff", audio: "mp3 wav aiff m4a flac", video: "mov mp4 mkv avi", archive: "zip dmg gz tar 7z", app: "app" })) for (const e of l.split(" ")) EXT[e] = KIND[k];
+for (const [k, l] of Object.entries({ doc: "pdf doc docx xls xlsx ppt pptx txt md rtf pages numbers key csv gdoc gsheet", image: "jpg jpeg png gif heic webp svg tiff", audio: "mp3 wav aiff m4a flac", video: "mov mp4 mkv avi", archive: "zip dmg gz tar 7z", app: "app" })) for (const e of l.split(" ")) EXT[e] = KIND[k];
 
 /* ---------- the made-up Mac ---------- */
 let N = 0; const name = [], low = [], dir = [], dirs = [], scene = [];
@@ -52,7 +52,8 @@ function build(total) {
 
 /* ---------- search ---------- */
 const orders = {}, nameCmp = new Intl.Collator("en", { numeric: true }).compare;
-const st = { q: "", type: "all", key: "date", asc: false, view: "table", hits: null, ms: 0, sel: -1 };
+const PLAIN = { mode: "exact", path: false, mcase: false, word: false, wild: true }, FRESH = { type: "all", key: "date", asc: false, view: "table", ...PLAIN };
+const st = { q: "", ...FRESH, hits: null, ms: 0, sel: -1 };
 let order = function (key) {
   if (orders[key]) return orders[key];
   const o = new Uint32Array(N); for (let i = 0; i < N; i++) o[i] = i;
@@ -62,17 +63,30 @@ let order = function (key) {
 }
 const UNIT = { "": 1, b: 1, k: 1e3, kb: 1e3, m: 1e6, mb: 1e6, g: 1e9, gb: 1e9 }, TYPES = { documents: 1, images: 2, audio: 3, video: 4, archives: 5, apps: 6 };
 const NOW = 1.7986e9; // the sample Mac's "today" (30 Dec 2026)
+// The text a word is looked for in: the name, or folder and name with Match Path.
+let full, fullLow;
+const hay = () => { if (!st.path) return st.mcase ? name : low; full = full || name.map((n, i) => dirs[dir[i]] + "/" + n); return st.mcase ? full : fullLow = fullLow || full.map(s => s.toLowerCase()); };
+const letter = c => c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122 || c >= 128;
+function whole(s, x) { for (let p = s.indexOf(x); p >= 0; p = s.indexOf(x, p + 1)) { const e = p + x.length; if ((!p || !letter(x.charCodeAt(0)) || !letter(s.charCodeAt(p - 1))) && (e === s.length || !letter(x.charCodeAt(x.length - 1)) || !letter(s.charCodeAt(e)))) return true; } return false; }
+function skips(s, x) { let k = 0; for (let i = 0; i < s.length && k < x.length; i++) if (s[i] === x[k]) k++; return k === x.length; }
+function matcher(x) {
+  if (st.mode === "fuzzy") return s => skips(s, x);
+  if (/[*?]/.test(x)) { const g = x.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, ".*").replace(/\?/g, "."), r = new RegExp(st.wild ? "^" + g + "$" : g, "su"); return s => r.test(s); }
+  return st.word ? s => whole(s, x) : s => s.includes(x);
+}
 function parse(q) {
   const words = [], tests = [], marks = [];
-  for (const m of q.toLowerCase().matchAll(/(-?)(?:(\w+):)?(?:"([^"]*)"?|(\S+))?/g)) {
-    if (!m[0]) continue; const neg = m[1] === "-", op = m[2], v = m[3] ?? m[4] ?? ""; let f = null;
+  if (st.mode === "regex" && q.trim()) { try { return { words, tests, marks, re: new RegExp(q, "i") }; } catch { return { words, tests, marks, bad: true }; } }
+  const H = hay();
+  for (const m of q.matchAll(/(-?)(?:(\w+):)?(?:"([^"]*)"?|(\S+))?/g)) {
+    if (!m[0]) continue; const neg = m[1] === "-", op = m[2]?.toLowerCase(), raw = m[3] ?? m[4] ?? "", v = raw.toLowerCase(), word = st.mcase ? raw : v; let f = null;
     if (op === "ext" && v) { const l = v.split(/[,;]/).map(e => "." + e); f = i => l.some(e => low[i].endsWith(e)); }
     else if (op === "size") { const s = v.match(/^([<>]=?)?([\d.]+)([kmgb]*)$/); if (s && UNIT[s[3]]) { const n = s[2] * UNIT[s[3]], c = s[1] || ">"; f = i => c[0] === "<" ? size[i] < n : size[i] > n; } }
     else if (op === "dm") { const d = { today: 1, week: 7, month: 31, year: 366 }[v]; if (d) f = i => date[i] > NOW - d * 86400; }
     else if (op === "type") { const k = TYPES[v]; if (k) f = i => kind[i] === k; }
-    else if (op === "folder" || op === "file") { const k = op === "folder"; f = i => (kind[i] === 0) === k; if (v) { words.push([v]); marks.push(v); } }
+    else if (op === "folder" || op === "file") { const k = op === "folder"; f = i => (kind[i] === 0) === k; if (v) { words.push([word]); marks.push(word); } }
     else if (op === "path" && v) f = i => dirs[dir[i]].toLowerCase().includes(v);
-    else { const t = op ? op + ":" + v : v; if (!t) continue; const alt = t.split("|").filter(Boolean); if (!alt.length) continue; if (neg) f = i => !alt.some(x => low[i].includes(x)); else { words.push(alt); marks.push(...alt); continue; } tests.push(f); continue; }
+    else { const t = op ? op + ":" + word : word; if (!t) continue; const alt = t.split("|").filter(Boolean); if (!alt.length) continue; if (neg) { const l = alt.map(matcher); f = i => !l.some(g => g(H[i])); } else { words.push(alt); marks.push(...alt); continue; } tests.push(f); continue; }
     if (f) tests.push(neg ? (g => i => !g(i))(f) : f);
   }
   return { words, tests, marks };
@@ -80,19 +94,20 @@ function parse(q) {
 let last = null;
 function search() {
   const p = parse(st.q), k = st.type === "all" ? null : st.type === "folders" ? (i => kind[i] === 0) : st.type === "files" ? (i => kind[i] !== 0) : (n => i => kind[i] === n)(TYPES[st.type]);
-  const tests = k ? [...p.tests, k] : p.tests, src = order(st.key), t0 = performance.now();
+  const tests = k ? [...p.tests, k] : [...p.tests], src = order(st.key), t0 = performance.now();
   // Adding letters can only remove results, so keep narrowing the last list.
-  const simple = /^[^:|"-]*$/.test(st.q), id = st.key + st.asc + st.type;
+  const H = hay(), plain = st.mode === "exact" && !st.word, simple = plain && /^[^:|"*?-]*$/.test(st.q), id = [st.key, st.asc, st.type, st.path, st.mcase].join();
+  const words = p.words.map(a => a.map(matcher)); if (p.re) tests.push(i => p.re.test(H[i])); if (p.bad) tests.push(() => false);
   const narrow = simple && last && last.id === id && last.q && st.q.startsWith(last.q), from = narrow ? last.hits : src, back = !narrow && !st.asc;
   let out;
   if (!p.words.length && !tests.length) { out = src; if (!st.asc) out = order(st.key + "-") ; }
-  else { out = []; const one = p.words.length === 1 && p.words[0].length === 1 && !tests.length ? p.words[0][0] : null, n = from.length;
-    for (let j = 0; j < n; j++) { const i = back ? from[n - 1 - j] : from[j], s = low[i];
+  else { out = []; const one = simple && p.words.length === 1 && p.words[0].length === 1 && !tests.length ? p.words[0][0] : null, n = from.length;
+    for (let j = 0; j < n; j++) { const i = back ? from[n - 1 - j] : from[j], s = H[i];
       if (one !== null) { if (s.includes(one)) out.push(i); continue; }
-      let ok = true; for (const alt of p.words) { let hit = false; for (const x of alt) if (s.includes(x)) { hit = true; break; } if (!hit) { ok = false; break; } }
+      let ok = true; for (const alt of words) { let hit = false; for (const g of alt) if (g(s)) { hit = true; break; } if (!hit) { ok = false; break; } }
       if (ok) for (const f of tests) if (!f(i)) { ok = false; break; }
       if (ok) out.push(i); } }
-  st.ms = performance.now() - t0; st.hits = out; st.marks = p.marks; st.sel = -1;
+  st.ms = performance.now() - t0; st.hits = out; st.marks = p.marks; st.re = p.re; st.bad = p.bad; st.sel = -1;
   last = simple ? { q: st.q, id, hits: out } : null;
 }
 { const plain = order; order = key => { if (!key.endsWith("-")) return plain(key); return orders[key] || (orders[key] = plain(key.slice(0, -1)).slice().reverse()); }; }
@@ -102,9 +117,18 @@ const el = { input: $("input", root), ghost: $(".ghost", root), clear: $(".clear
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), fmt = n => n.toLocaleString("en-US");
 const fsize = b => b < 1e3 ? b + " B" : b < 1e6 ? Math.round(b / 1e3) + " KB" : b < 1e9 ? (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + " MB" : (b / 1e9).toFixed(2) + " GB";
 const fdate = t => new Date(t * 1000 + 324e5).toISOString().slice(0, 16).replace("T", ", ");
-function mark(s) {
-  const l = s.toLowerCase(), on = new Uint8Array(s.length);
-  if (l.length === s.length) for (const m of st.marks) for (let p = l.indexOf(m); m && p >= 0; p = l.indexOf(m, p + m.length)) on.fill(1, p, p + m.length);
+// Which letters of "folder/name" matched, as in the app: every hit, or the letters a fuzzy search used.
+function hits(i) {
+  const n = name[i], d = dirs[dir[i]], s = st.path ? d + "/" + n : n, l = st.mcase ? s : s.toLowerCase(), on = new Uint8Array(s.length), at = s.length - n.length;
+  if (st.re) { const m = st.re.exec(s); if (m) on.fill(1, m.index, m.index + m[0].length); }
+  else if (l.length === s.length) for (const m of st.marks) {
+    if (!m || /[*?]/.test(m)) continue;
+    if (st.mode === "fuzzy" && !l.includes(m, at)) { let from = at; if (!skips(l.slice(at), m)) from = 0; let k = 0, e = from; while (e < l.length && k < m.length) if (l[e++] === m[k]) k++; if (k === m.length) while (k) if (l[--e] === m[k - 1]) { on[e] = 1; k--; } }
+    else for (let p = l.indexOf(m); p >= 0; p = l.indexOf(m, p + m.length)) on.fill(1, p, p + m.length);
+  }
+  return [mark(n, on.subarray(at)), st.path ? mark(d, on) : esc(d)];
+}
+function mark(s, on) {
   let o = "", b = 0; for (let i = 0; i < s.length; i++) { if (on[i] !== b) { o += b ? "</b>" : "<b>"; b = on[i]; } o += esc(s[i]); } return o + (b ? "</b>" : "");
 }
 const ICON = ["folder", "doc", "image", "audio", "video", "archive", "app", "code"];
@@ -118,10 +142,10 @@ const geom = () => { const w = el.scroll.clientWidth; if (st.view === "grid") { 
 function rows() {
   const g = geom(), n = st.hits.length, top = el.scroll.scrollTop, a = Math.max(0, Math.floor(top / g.h) - 3) * g.c, b = Math.min(n, (Math.ceil((top + el.scroll.clientHeight) / g.h) + 3) * g.c);
   el.space.style.height = Math.ceil(n / g.c) * g.h + "px"; let o = "";
-  for (let j = a; j < b; j++) { const i = st.hits[j], r = Math.floor(j / g.c), s = j === st.sel;
-    if (st.view === "grid") o += `<div class="cell${s ? " sel" : ""}" role="option" aria-selected="${s}" id="r${j}" data-j="${j}" style="top:${r * g.h}px;left:${(j % g.c) * 100 / g.c}%;width:${100 / g.c}%;height:${g.h}px">${icon(i, "big")}<span>${mark(name[i])}</span></div>`;
-    else o += `<div class="row${r % 2 ? " odd" : ""}${s ? " sel" : ""}" role="option" aria-selected="${s}" id="r${j}" data-j="${j}" style="top:${r * g.h}px;height:${g.h}px"><span class="n">${icon(i)}<span>${mark(name[i])}</span></span><span class="p">${esc(dirs[dir[i]])}</span><span class="s">${fsize(size[i])}</span><span class="d">${fdate(date[i])}</span></div>`; }
-  el.space.innerHTML = o; el.none.hidden = n > 0;
+  for (let j = a; j < b; j++) { const i = st.hits[j], r = Math.floor(j / g.c), s = j === st.sel, [nm, dr] = hits(i);
+    if (st.view === "grid") o += `<div class="cell${s ? " sel" : ""}" role="option" aria-selected="${s}" id="r${j}" data-j="${j}" style="top:${r * g.h}px;left:${(j % g.c) * 100 / g.c}%;width:${100 / g.c}%;height:${g.h}px">${icon(i, "big")}<span>${nm}</span></div>`;
+    else o += `<div class="row${r % 2 ? " odd" : ""}${s ? " sel" : ""}" role="option" aria-selected="${s}" id="r${j}" data-j="${j}" style="top:${r * g.h}px;height:${g.h}px"><span class="n">${icon(i)}<span>${nm}</span></span><span class="p">${dr}</span><span class="s">${fsize(size[i])}</span><span class="d">${fdate(date[i])}</span></div>`; }
+  el.space.innerHTML = o; el.none.hidden = n > 0; if (!n) el.none.textContent = st.bad ? T.bad : T.none;
 }
 const paper = i => { const s = name[i], k = kind[i]; if (scene[i]) return `<img src="${img(i)}" alt="">`; if (k === 1) return `<div class="paper"><i>${esc(s.replace(/\.\w+$/, ""))}</i>${"<u></u>".repeat(9)}</div>`; return icon(i, "huge"); };
 function pane() {
@@ -131,7 +155,7 @@ function pane() {
 function draw(keep) {
   root.dataset.view = st.view; if (!keep) el.scroll.scrollTop = 0; closeLook();
   rows(); pane(); el.count.textContent = T.results(fmt(st.hits.length), st.hits.length); el.total.textContent = T.files(fmt(N)); el.ms.textContent = st.ms.toFixed(1) + " ms";
-  el.clear.hidden = !st.q; el.ghost.textContent = st.q;
+  el.clear.hidden = !st.q; el.ghost.textContent = st.q; drawMode();
   $$("[data-type]", root).forEach(b => b.setAttribute("aria-pressed", b.dataset.type === st.type)); $$("[data-view]").forEach(b => b !== root && b.setAttribute("aria-pressed", b.dataset.view === st.view));
   $$("[data-key]", root).forEach(b => { const on = b.dataset.key === st.key; b.classList.toggle("on", on); b.classList.toggle("asc", on && st.asc); b.setAttribute("aria-label", b.textContent.trim() + (on ? (st.asc ? T.asc : T.desc) : "")); });
 }
@@ -147,11 +171,13 @@ let tt; function toast(t) { el.toast.textContent = t; el.toast.classList.add("on
 
 /* ---------- the visitor ---------- */
 let auto = { on: false, id: 0 };
+const mine = () => { root.classList.add("touched"); };
 function take() { if (!auto.on && !root.classList.contains("ghosting")) return; auto.on = false; auto.id++; root.classList.remove("ghosting"); playState(); }
 function set(q, o = {}) { Object.assign(st, { q }, o); el.input.value = q; run(); }
-el.input.addEventListener("focus", () => { if (root.classList.contains("ghosting")) { take(); el.input.select(); } });
-el.input.addEventListener("input", () => { take(); tabs(-1); st.q = el.input.value.trimStart(); run(); });
-el.input.addEventListener("keydown", e => { if (e.isComposing) return; if (e.key === "ArrowDown" || (e.key === "Enter" && st.hits.length)) { e.preventDefault(); take(); el.scroll.focus({ preventScroll: true }); if (st.sel < 0) select(0); } else if (e.key === "Escape") { set("", { type: "all" }); } });
+el.input.addEventListener("focus", () => { mine(); if (root.classList.contains("ghosting")) { take(); tabs(-1); el.input.select(); } });
+$(".invite", root).addEventListener("click", () => { take(); tabs(-1); set("", FRESH); el.input.focus({ preventScroll: true }); });
+el.input.addEventListener("input", () => { take(); own = !!el.input.value.trim(); if (tabEls.some(b => b.getAttribute("aria-pressed") === "true") || !own) tabs(-1); st.q = el.input.value.trimStart(); run(); });
+el.input.addEventListener("keydown", e => { if (e.isComposing) return; if (e.key === "ArrowDown" || (e.key === "Enter" && st.hits.length)) { e.preventDefault(); take(); el.scroll.focus({ preventScroll: true }); if (st.sel < 0) select(0); } else if (e.key === "Escape") { own = false; set("", { type: "all" }); } });
 el.scroll.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return; const g = geom(), k = e.key, s = st.sel;
   if (k === "ArrowDown") select(s + g.c); else if (k === "ArrowUp") { if (s - g.c < 0) { el.input.focus({ preventScroll: true }); st.sel = -1; rows(); } else select(s - g.c); }
@@ -164,11 +190,33 @@ el.scroll.addEventListener("scroll", () => rows(), { passive: true });
 el.scroll.addEventListener("click", e => { const r = e.target.closest("[data-j]"); if (!r) return; take(); select(+r.dataset.j); el.scroll.focus({ preventScroll: true }); if (small.matches) openLook(); });
 el.scroll.addEventListener("dblclick", e => { if (e.target.closest("[data-j]")) toast(T.opens); });
 el.look.addEventListener("click", closeLook);
-el.clear.addEventListener("click", () => { take(); tabs(-1); set("", { type: "all" }); el.input.focus({ preventScroll: true }); });
+el.clear.addEventListener("click", () => { take(); own = false; tabs(-1); set("", { type: "all" }); el.input.focus({ preventScroll: true }); });
 const chip = t => { st.type = t; run(); }, sort = k => { if (st.key === k) st.asc = !st.asc; else { st.key = k; st.asc = k === "name" || k === "path"; } run(); }, view = v => { st.view = v; draw(); };
 $$("[data-type]", root).forEach(b => b.addEventListener("click", () => { take(); tabs(-1); chip(b.dataset.type); }));
 $$("[data-key]", root).forEach(b => b.addEventListener("click", () => { take(); tabs(-1); sort(b.dataset.key); }));
 $$("[data-view]").forEach(b => b !== root && b.addEventListener("click", () => { take(); view(b.dataset.view); }));
+
+/* ---------- match mode menu ---------- */
+const modeBtn = $(".modebtn", root), menu = $(".menu", root), items = $$("button", menu);
+const isOn = k => k in PLAIN ? st[k] : st.mode === k, off = k => k === "wild" ? st.mode !== "exact" : k === "word" ? st.mode !== "exact" : k === "mcase" && st.mode === "regex";
+function drawMode() { modeBtn.firstElementChild.textContent = { exact: "Exact", fuzzy: "Fuzzy", regex: "Regex" }[st.mode] + (st.path ? " · Path" : "") + (st.mcase ? " · Aa" : "") + (st.word ? " · W" : ""); items.forEach(b => { b.setAttribute("aria-checked", isOn(b.dataset.m)); b.setAttribute("aria-disabled", off(b.dataset.m)); }); }
+function openMenu(yes, back) { menu.hidden = !yes; modeBtn.setAttribute("aria-expanded", yes); if (yes) { take(); (items.find(b => b.getAttribute("aria-checked") === "true") || items[0]).focus({ preventScroll: true }); } else if (back) el.input.focus({ preventScroll: true }); }
+// Picking one explains it. With nothing of the visitor's own in the field, it also shows an example.
+let own = false;
+function pick(k) {
+  if (off(k)) return; take(); tabs(-1);
+  if (k in PLAIN) st[k] = !st[k]; else st.mode = k;
+  const [q, on, no] = T.modes[k], shown = k === "wild" ? !st[k] : isOn(k);
+  if (shown && !own) { st.q = q; el.input.value = q; st.type = "all"; }
+  run(); note.textContent = (shown ? on : no) + " ";
+  if (shown && st.q !== q) { const b = document.createElement("button"); b.type = "button"; b.className = "eg"; b.textContent = T.eg + q; b.addEventListener("click", () => { own = false; set(q, { type: "all" }); b.remove(); }); note.append(b); }
+}
+modeBtn.addEventListener("click", () => openMenu(menu.hidden));
+items.forEach(b => b.addEventListener("click", () => { if (off(b.dataset.m)) return; pick(b.dataset.m); openMenu(false); modeBtn.focus({ preventScroll: true }); }));
+menu.addEventListener("keydown", e => { const i = items.indexOf(document.activeElement), k = e.key; if (k === "ArrowDown") items[(i + 1) % items.length].focus(); else if (k === "ArrowUp") items[(i + items.length - 1) % items.length].focus(); else if (k === "Escape") { openMenu(false); modeBtn.focus({ preventScroll: true }); } else if (k === "Tab") { openMenu(false); return; } else return; e.preventDefault(); e.stopPropagation(); });
+document.addEventListener("pointerdown", e => { if (!menu.hidden && !e.target.closest(".menu,.modebtn")) openMenu(false); });
+// The app's own shortcuts, on a Mac only: elsewhere Control-R and Control-F belong to the browser.
+if (/Mac/.test(navigator.platform)) root.addEventListener("keydown", e => { if (!e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return; const k = { e: "exact", f: "fuzzy", r: "regex", u: "path", i: "mcase", b: "word" }[e.key.toLowerCase()]; if (!k) return; e.preventDefault(); e.stopPropagation(); openMenu(false); pick(k !== "exact" && st.mode === k ? "exact" : k); }, true);
 new ResizeObserver(() => st.hits && rows()).observe(el.scroll);
 
 /* ---------- the guided tour ---------- */
@@ -176,6 +224,7 @@ const STORY = [
   { type: T.words[0] },
   { type: T.words[1], view: "grid" },
   { type: "pdf" },
+  { type: T.words[2] },
   { click: ["[data-type=video]", "[data-key=size]"] },
   { type: ".zshrc" },
 ];
@@ -184,17 +233,17 @@ function tabs(n) { tabEls.forEach((b, i) => b.setAttribute("aria-pressed", i ===
 function playState() { playBtn.setAttribute("aria-label", auto.on ? T.pause : T.play); playBtn.classList.toggle("playing", auto.on); }
 const wait = (ms, id) => new Promise((ok, no) => setTimeout(() => id === auto.id ? ok() : no(0), ms));
 async function story(n, id, quick) {
-  const s = STORY[n]; tabs(n); root.classList.add("ghosting"); set("", { type: "all", key: "date", asc: false, view: "table" });
+  const s = STORY[n]; own = false; openMenu(false); tabs(n); root.classList.add("ghosting"); set("", FRESH);
   if (quick) { if (s.type) set(s.type); if (s.view) view(s.view); if (s.click) { set("", { type: "video" }); sort("size"); } return; }
   await wait(650, id);
   if (s.type) for (let i = 1; i <= s.type.length; i++) { set(s.type.slice(0, i)); await wait(i < 4 ? 210 : 125, id); }
   for (const c of s.click || []) { const b = $(c, root); b.classList.add("press"); await wait(420, id); b.classList.remove("press"); if (b.dataset.key) sort(b.dataset.key); else set("", { type: b.dataset.type }); await wait(300, id); }
   if (s.view) { const b = $(`.views [data-view=${s.view}]`); await wait(500, id); b.classList.add("press"); await wait(350, id); b.classList.remove("press"); view(s.view); }
 }
-async function play(n) { const id = ++auto.id; auto.on = true; playState(); try { for (let k = n, c = 0; c < STORY.length; k = (k + 1) % STORY.length, c++) { await story(k, id); await wait(k === 1 ? 4200 : 3600, id); } await story(0, id); auto.on = false; playState(); } catch (e) { if (e !== 0) throw e; } }
+async function play(n) { const id = ++auto.id; auto.on = true; playState(); try { for (let k = n, c = 0; c < STORY.length; k = (k + 1) % STORY.length, c++) { await story(k, id); await wait(k === 1 ? 4200 : 3600, id); } auto.on = false; root.classList.remove("ghosting"); tabs(-1); set("", FRESH); playState(); } catch (e) { if (e !== 0) throw e; } }
 tabEls.forEach((b, i) => b.addEventListener("click", async () => { const id = ++auto.id; auto.on = false; playState(); try { await story(i, id, calm.matches); } catch (e) { if (e !== 0) throw e; } }));
 playBtn.addEventListener("click", () => { if (auto.on) { auto.on = false; auto.id++; playState(); } else play(0); });
-$$("[data-try]").forEach(b => b.addEventListener("click", () => { take(); auto.id++; tabs(-1); root.classList.remove("ghosting"); set(b.dataset.try, { type: "all", key: "date", asc: false, view: "table" }); $("#try").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); el.input.focus({ preventScroll: true }); }));
+$$("[data-try]").forEach(b => b.addEventListener("click", () => { take(); auto.id++; tabs(-1); root.classList.remove("ghosting"); own = false; set(b.dataset.try, FRESH); $("#try").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); el.input.focus({ preventScroll: true }); }));
 new IntersectionObserver(([e]) => { if (!e.isIntersecting && auto.on) { auto.on = false; auto.id++; playState(); auto.away = true; } else if (e.isIntersecting && auto.away) { auto.away = false; if (!auto.on) play(0); } }).observe(root);
 
 build(small.matches ? 80000 : 200000); st.key = "date"; run(); root.classList.add("ready");

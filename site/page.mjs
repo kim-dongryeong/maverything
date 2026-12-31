@@ -52,18 +52,21 @@ ${sym}
   <div class="pitch"><p>${t.lead}</p><div class="get">${cta("")}<small><span data-ver></span>${t.free}</small></div></div>
 </header>
 <section class="wrap stage" id="try" aria-label="${t.demoLabel}">
+  <p class="handson"><strong>${t.hands[0]}</strong> ${t.hands[1]}</p>
   <div class="stories" role="group" aria-label="${t.storyLabel}">
     <button type="button" id="play" class="playbtn" aria-label="${t.play}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pl" d="M6 4l10 6-10 6z"/><path class="pa" d="M5 4h4v12H5zM11 4h4v12h-4z"/></svg></button>
     ${t.stories.map((s, i) => `<button type="button" data-story="${i}" aria-pressed="false">${s}</button>`).join("")}
   </div>
   <div class="win" id="demo">
     <div class="chrome"><i></i><i></i><i></i><b>Maverything</b>
-      <div class="search"><label>${lens}<input type="text" placeholder="Search every file on your Mac" aria-label="${t.inputLabel}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></label><span class="ghost" aria-hidden="true"></span><button type="button" class="clear" hidden aria-label="${t.clear}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="var(--card)" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+      <div class="search"><div class="box"><label>${lens}<input type="text" placeholder="${t.holder}" aria-label="${t.inputLabel}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search"></label><span class="ghost" aria-hidden="true"></span><button type="button" class="clear" hidden aria-label="${t.clear}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.5 5.5l5 5m0-5l-5 5" stroke="var(--card)" stroke-width="1.5" stroke-linecap="round"/></svg></button><button type="button" class="invite"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3c2 0 3 1 3 2.5v9C10 16 9 17 7 17m6-14c-2 0-3 1-3 2.5m0 9c0 1.5 1 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>${t.invite[0]}</span><span class="short">${t.invite[1]}</span></button></div>
+      <button type="button" class="modebtn" aria-haspopup="menu" aria-expanded="false" title="Match Mode"><span>Exact</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="chips" role="group" aria-label="${t.chipsLabel}">${["All", "Folders", "Files", "Documents", "Images", "Audio", "Video", "Archives", "Apps"].map(c => `<button type="button" data-type="${c.toLowerCase()}" aria-pressed="false">${c}</button>`).join("")}</div>
     <div class="thead"><button type="button" data-key="name">Name</button><button type="button" data-key="path">Path</button><button type="button" data-key="size">Size</button><button type="button" data-key="date">Date Modified</button></div>
     <div class="mid"><div class="scroll" tabindex="0" role="listbox" aria-label="${t.listLabel}"><div class="space"></div><p class="none" hidden>${t.none}</p></div><div class="pane"></div></div>
     <div class="status"><span class="count" role="status"></span><span class="total"></span><span class="ms"></span></div>
+    <div class="menu" role="menu" aria-label="Match Mode" hidden><p>Match Mode</p>${[["exact", "Exact", "⌃E"], ["fuzzy", "Fuzzy", "⌃F"], ["regex", "Regex", "⌃R"], 0, ["path", "Match Path", "⌃U"], ["mcase", "Match Case", "⌃I"], ["word", "Match Whole Word", "⌃B"], 0, ["wild", "Wildcards Match Whole Name", ""]].map((m, i) => m ? `<button type="button" role="menuitem${i < 3 ? "radio" : "checkbox"}" tabindex="-1" data-m="${m[0]}" aria-checked="false"><span>${m[1]}<small>${t.menu[m[0]]}</small></span><kbd class="cut">${m[2]}</kbd></button>` : "<hr>").join("")}</div>
     <div class="look" hidden></div><div class="toast" role="status"></div>
   </div>
   <div class="under"><p id="note">${t.demo.free}</p><div class="views" role="group" aria-label="${t.viewLabel}"><span>${t.viewWord}</span>${[["table", t.views[0]], ["compact", t.views[1]], ["preview", t.views[2]], ["grid", t.views[3]]].map(([k, l]) => `<button type="button" data-view="${k}" aria-pressed="false">${l}</button>`).join("")}</div></div>
@@ -83,6 +86,11 @@ ${sym}
   <tbody>${[[".zshrc", 0, 5, 0], [".gitconfig", 0, 1, 1], ["node_modules", 118, 581, 2], ["hosts", 43, 305, 3]].map(([q, a, m, i]) => `<tr><th scope="row"><span class="pill">${lens}${q}</span><small>${t.spotWhat[i]}</small></th><td${a ? "" : ' class="zero"'}>${a}</td><td>${m}</td></tr>`).join("")}</tbody></table>
   <p class="foot">${t.spotFoot}</p>
 </div></section>
+
+<section class="wrap cloud">
+  <div class="say"><h2>${t.cloudH}</h2><p>${t.cloudP}</p><button type="button" class="btn" data-try="${t.demo.words[2]}">${lens}<span>${t.cloudTry}</span></button></div>
+  <ul>${t.cloudRows.map(([s, f, w]) => `<li><span class="svc">${s}</span><span class="file"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-doc"/></svg><span>${f}<small>${w}</small></span></span></li>`).join("")}</ul>
+</section>
 
 <section class="wrap real">
   <div class="say"><h2>${t.realH}</h2><p>${t.realP}</p></div>

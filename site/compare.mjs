@@ -18,7 +18,7 @@ export const pages = [
     ["What the other apps do differently", "Cling searches your home folder, library, cloud storage and apps for free; the system folders, external drives and the full list are part of the paid version. Cardinal follows Everything’s search syntax closely. Find Any File can ask for your password and then look into other users’ folders. EasyFind has regular expressions and searches comments and tags."],
   ],
   synH: "Your Everything habits still work", synP: "If you already know the Windows program, these do the same thing in Maverything.", synCols: ["Type this", "To find"],
-  syn: [["report 2026", "names with both words, in any order"], ["*.pdf", "names ending in .pdf"], ["jpg|png", "either word"], ["report !draft", "report, but not draft"], ['"final report"', "that exact phrase"], ["ext:docx dm:week", "Word files changed in the last week"], ["file: size:>1gb", "files over 1 GB"]],
+  syn: [["report 2026", "names with both words, in any order"], ["*.pdf", "names ending in .pdf"], ["jpg|png", "either word"], ["report !draft", "report, but not draft"], ['"final report"', "that exact phrase"], ["ext:docx dm:week", "Word files changed in the last week"], ["*.mp4 size:>1gb", "MP4 videos over 1 GB"]],
   endH: "Try it before you install anything", endP: "The home page has a working copy with 200,000 made-up files.", try: "Try the search", download: "Download for Mac", foot: "Prices, versions and features checked on 31 December 2026 on each maker’s own page. Something out of date? <a href=\"https://github.com/kim-dongryeong/maverything/issues\">Tell me</a>. Maverything is not connected to voidtools or to any app listed here.", nav: "Maverything home" },
 { lang: "ko", file: "ko/everything-for-mac/index.html", base: "../../", home: "../", other: "English", otherLang: "en", otherHref: "../../everything-for-mac/", og: "og-ko.png",
   title: "Mac에서 Everything 대신 쓸 파일 검색 앱 다섯 가지", desc: "Windows의 Everything은 Mac용이 없습니다. 대신 쓸 수 있는 앱의 가격과, 어떤 경우에 무엇이 더 나은지 정리했습니다.",
@@ -37,7 +37,7 @@ export const pages = [
     ["다른 앱의 특징", "Cling은 홈 폴더, 라이브러리, 클라우드 저장소, 앱을 무료로 검색합니다. 시스템 폴더와 외장 드라이브, 전체 목록은 유료 버전에 들어 있습니다. Cardinal은 Everything의 검색 문법을 충실히 따릅니다. Find Any File은 암호를 입력하면 다른 사용자의 폴더까지 찾습니다. EasyFind는 정규식을 지원하고 설명과 태그도 검색합니다."],
   ],
   synH: "Everything에서 쓰던 방법 그대로", synP: "Windows의 Everything에 익숙하다면, Maverything에서도 이렇게 쓰면 됩니다.", synCols: ["이렇게 입력하면", "이것을 찾습니다"],
-  syn: [["report 2026", "두 단어가 모두 든 이름 (순서는 상관없음)"], ["*.pdf", ".pdf로 끝나는 이름"], ["jpg|png", "둘 중 하나가 든 이름"], ["report !draft", "report는 있고 draft는 없는 이름"], ['"final report"', "정확히 이 문구"], ["ext:docx dm:week", "최근 일주일 안에 바뀐 Word 파일"], ["file: size:>1gb", "1GB보다 큰 파일"]],
+  syn: [["report 2026", "두 단어가 모두 든 이름 (순서는 상관없음)"], ["*.pdf", ".pdf로 끝나는 이름"], ["jpg|png", "둘 중 하나가 든 이름"], ["report !draft", "report는 있고 draft는 없는 이름"], ['"final report"', "정확히 이 문구"], ["ext:docx dm:week", "최근 일주일 안에 바뀐 Word 파일"], ["*.mp4 size:>1gb", "1GB보다 큰 MP4 영상"]],
   endH: "설치하기 전에 써 보세요", endP: "첫 페이지에 가상의 파일 20만 개로 만든, 실제로 검색되는 시연이 있습니다.", try: "검색해 보기", download: "Mac용 다운로드", foot: "가격, 버전, 기능은 2026년 12월 31일에 각 앱의 공식 페이지에서 확인했습니다. 달라진 내용이 있으면 <a href=\"https://github.com/kim-dongryeong/maverything/issues\">알려 주세요</a>. Maverything은 voidtools나 여기 나온 다른 앱과 관계가 없습니다.", nav: "Maverything 첫 페이지" },
 ];
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

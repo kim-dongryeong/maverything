@@ -70,6 +70,7 @@ ${sym}
     <div class="look" hidden></div><div class="toast" role="status"></div>
   </div>
   <div class="spots" aria-hidden="true"></div><div class="coach" aria-hidden="true" hidden></div>
+  <div class="keycap" aria-hidden="true" hidden>space</div><div class="tap" aria-hidden="true" hidden></div>
   <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M4 2l15 12.500-6.700.8 3.700 7-3 1.500-3.600-7.100L4 21.500z" fill="#111" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/></svg>
   <p id="note">${t.demo.free}</p>
 </section>

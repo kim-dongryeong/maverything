@@ -29,7 +29,7 @@ function build(total) {
   for (const [n, s] of [["Safari", 12e6], ["Mail", 31e6], ["Photos", 48e6], ["Calendar", 22e6], ["Notes", 27e6], ["Music", 97e6], ["Preview", 9e6], ["Maps", 64e6], ["Weather", 41e6], ["TextEdit", 3e6], ["Maverything", 14e6], ["Podcasts", 38e6]]) put(n + ".app", n === "Maverything" ? "/Applications" : "/System/Applications", s, 1.7903e9, KIND.app);
   const end = 1.7955e9, year = 31557600, W = "Audio Block Buffer Cache Canvas Channel Cloud Color Core Data Device Display Event Field Filter Font Frame Graph Group Image Index Input Item Kernel Layer Layout Link List Map Media Menu Metal Model Motion Network Node Object Paint Panel Path Point Port Query Queue Render Scene Script Security Session Shape Signal Socket Sound Speech State Stream Style System Table Task Text Thread Timer Token Touch Tree Value Vector View Window Worker".split(" ");
   const w = W.map(x => x.toLowerCase()), fw = W.filter((_, i) => i % 2).map(x => x + "Kit"), pk = []; for (let i = 0; i < 420; i++) pk.push(pick(w) + "-" + pick(w) + (rnd() < .3 ? "-" + pick(w) : ""));
-  const trips = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], scenes = [...new Set(CURATED.map(c => c[3]).filter(Boolean))].filter(s => !s.startsWith("sunset")), proj = ["website", "weather-app", "photo-sorter", "old-portfolio", "budget-tool", "recipe-site"];
+  const trips = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"], scenes = [...new Set(CURATED.map(c => c[3]).filter(Boolean))].filter(s => !/^(sunset|app)/.test(s)), proj = ["website", "weather-app", "photo-sorter", "old-portfolio", "budget-tool", "recipe-site"];
   const langs = ["en", "ko", "ja", "de", "fr", "es", "it", "pt", "nl", "sv", "da", "fi"];
   // Folders first, so files can point at them cheaply.
   const dNode = [], dHead = [], dPhoto = [], dRes = [], dCache = [];
@@ -221,22 +221,27 @@ if (/Mac/.test(navigator.platform)) root.addEventListener("keydown", e => { if (
 new ResizeObserver(() => st.hits && rows()).observe(el.scroll);
 
 /* ---------- the film: six examples on one clock, so it can be paused and scrubbed like a video ---------- */
-const stage = $("#try"), playBtn = $("#play"), note = $("#note"), tabEls = $$("[data-story]"), bar = $("#seek"), clock = $(".clock"), knob = $(".knob"), fills = $$(".track i"), arrow = $(".arrow"), coach = $(".coach");
+const stage = $("#try"), playBtn = $("#play"), note = $("#note"), tabEls = $$("[data-story]"), bar = $("#seek"), clock = $(".clock"), knob = $(".knob"), fills = $$(".track i"), arrow = $(".arrow"), tap = $(".tap"), keycap = $(".keycap"), coach = $(".coach");
 const STORY = [
   { type: T.words[0] },
-  { type: T.words[1], click: [{ at: "[data-view=grid]:not(.win)", say: T.says[0], side: "left", run: () => view("grid") }] },
-  { type: "pdf", hold: 1700 },
+  { type: T.words[1], click: [{ at: "[data-view=grid]:not(.win)", say: T.says[0], side: "left", run: () => view("grid"), hold: 1000 }, { at: "[data-j='0']", run: () => { if (small.matches) openLook(); else select(0); }, hold: small.matches ? 300 : 500 }], space: !small.matches },
+  { type: "pdf", hold: 1500 },
   { type: T.words[2] },
   { click: [{ at: "[data-type=video]", say: T.says[1], run: () => set("", { type: "video" }), hold: 1500 }, { at: "[data-key=size]", say: T.says[2], side: "left", run: () => { sort("size"); root.classList.add("sized"); }, hold: 1400 }] },
-  { type: ".zshrc", hold: 1900 },
+  { type: ".zshrc", hold: 1700 },
 ].map(s => {
-  let t = 450; const ev = [], put = run => ev.push([t, run]);
+  let t = 250; const ev = [], put = run => ev.push([t, run]);
+  // Move there, press with a visible ripple, let go.
+  const click = (b, run) => {
+    put(() => aim(b())); t += 640; put(() => { b().classList.add("press"); arrow.classList.add("down"); ripple(); }); t += 230;
+    put(() => { b().classList.remove("press"); arrow.classList.remove("down"); run(); });
+  };
+  if (s.type) { put(() => root.classList.add("asleep")); click(() => $(".box", root), () => root.classList.remove("asleep")); t += 260; }
   for (let i = 1; i <= (s.type || "").length; i++) { put(() => set(s.type.slice(0, i))); t += i < 4 ? 190 : 110; }
-  for (const c of s.click || []) {
-    const b = () => $(c.at); t += 200; put(() => aim(b())); t += 750; put(() => { b().classList.add("press"); arrow.classList.add("down"); }); t += 200;
-    put(() => { b().classList.remove("press"); arrow.classList.remove("down"); c.run(); tell(b(), c.say, c.side); }); t += c.hold || 600;
-  }
-  return { ev, len: t + (s.hold || 2200) };
+  if (s.click) t += 250;
+  for (const c of s.click || []) { const b = () => $(c.at, c.at[1] === "d" && c.at.includes("-j") ? root : document); click(b, () => { c.run(); if (c.say) tell(b(), c.say, c.side); else coach.hidden = true; }); t += c.hold || 600; }
+  if (s.space) { put(() => { keycap.hidden = false; }); t += 420; put(() => keycap.classList.add("down")); t += 200; put(() => { keycap.classList.remove("down"); openLook(); }); t += 350; put(() => { keycap.hidden = true; }); t += 200; }
+  return { ev, len: t + (s.hold || 1900) };
 });
 const START = STORY.map((s, i) => STORY.slice(0, i).reduce((a, b) => a + b.len, 0)), TOTAL = START.at(-1) + STORY.at(-1).len;
 const mmss = t => "0:" + String(Math.floor(t / 1000)).padStart(2, "0");
@@ -255,9 +260,13 @@ function slide(b) { const p = b.parentNode, x = b.getBoundingClientRect(), y = p
 // The pointer that shows what is being pressed.
 function aim(b) {
   slide(b); if (below(b)) return;
-  const r = within(b.getBoundingClientRect(), stage.getBoundingClientRect()), W = within(root.getBoundingClientRect(), stage.getBoundingClientRect()), go = (x, y) => arrow.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  const r = within(b.getBoundingClientRect(), stage.getBoundingClientRect()), W = within(root.getBoundingClientRect(), stage.getBoundingClientRect()), go = (x, y) => { tap.style.left = x + "px"; tap.style.top = y + "px"; arrow.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; };
   if (arrow.hasAttribute("hidden")) { arrow.style.transition = "none"; go(W.x + W.w * .5, W.y + Math.min(W.h, 420) * .7); arrow.removeAttribute("hidden"); arrow.getBoundingClientRect(); arrow.style.transition = ""; }
-  coach.hidden = true; go(r.x + Math.min(r.w * .6, r.w - 8), r.y + r.h * .55);
+  coach.hidden = true; go(r.x + Math.min(r.w * (r.w > 200 ? .42 : .6), r.w - 8), r.y + r.h * .55);
+}
+function ripple() {
+  if (!film.on || arrow.hasAttribute("hidden")) return; tap.hidden = false;
+  tap.animate([{ transform: "scale(.25)", opacity: 1 }, { transform: "scale(1)", opacity: 0 }], { duration: 620, easing: "cubic-bezier(.23,1,.32,1)" }).onfinish = () => { tap.hidden = true; };
 }
 function tell(b, text, side) {
   coach.textContent = text; coach.hidden = false; const R = stage.getBoundingClientRect(), r = within(b.getBoundingClientRect(), R), W = within(root.getBoundingClientRect(), R), w = coach.offsetWidth, h = coach.offsetHeight;
@@ -265,8 +274,8 @@ function tell(b, text, side) {
   const x = side === "left" ? Math.max(W.x, r.x - w - 14) : Math.max(W.x, Math.min(W.x + W.w - w, r.x + r.w / 2 - w / 2)), y = side === "left" ? r.y + r.h - h : r.y + r.h + 30;
   coach.dataset.side = side || "up"; coach.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; coach.style.setProperty("--ax", r.x + r.w / 2 - x + "px");
 }
-function wipe() { arrow.setAttribute("hidden", ""); coach.hidden = true; arrow.classList.remove("down"); root.classList.remove("sized"); $$(".press", stage).forEach(b => b.classList.remove("press")); }
-function chapter(k) { film.k = k; film.j = 0; own = false; openMenu(false); wipe(); tabs(k); root.classList.add("ghosting"); set("", FRESH); }
+function wipe(keep) { if (!keep) arrow.setAttribute("hidden", ""); coach.hidden = keycap.hidden = true; keycap.classList.remove("down"); arrow.classList.remove("down"); root.classList.remove("sized", "asleep"); $$(".press", stage).forEach(b => b.classList.remove("press")); }
+function chapter(k, keep) { film.k = k; film.j = 0; own = false; openMenu(false); wipe(keep); tabs(k); root.classList.add("ghosting"); set("", FRESH); }
 function due() { const s = STORY[film.k]; while (film.j < s.ev.length && s.ev[film.j][0] <= film.t - START[film.k]) s.ev[film.j++][1](); }
 Object.assign(film, {
   jump(t) { spots.clear(); $(".chips", root).scrollLeft = 0; film.t = Math.max(0, Math.min(TOTAL - 1, t)); let k = STORY.length - 1; while (START[k] > film.t) k--; chapter(k); due(); progress(); playState(); },
@@ -275,7 +284,7 @@ Object.assign(film, {
   tick(now) {
     if (!film.on) return; const dt = film.last ? Math.min(100, now - film.last) : 0; film.last = now; film.t = Math.min(film.to, film.t + dt);
     if (film.t >= film.to) { film.on = false; if (film.to >= TOTAL) film.finish(); else { film.t -= 1; progress(); playState(); } return; }
-    if (film.k + 1 < STORY.length && film.t >= START[film.k + 1]) chapter(film.k + 1); due(); progress(); requestAnimationFrame(film.tick);
+    if (film.k + 1 < STORY.length && film.t >= START[film.k + 1]) chapter(film.k + 1, true); due(); progress(); requestAnimationFrame(film.tick);
   },
   // The end: everything that can be pressed is marked at once.
   finish() { film.on = false; film.t = TOTAL; film.k = STORY.length - 1; wipe(); $(".chips", root).scrollLeft = 0; root.classList.remove("ghosting", "touched"); tabs(-1); own = false; set("", FRESH); progress(); playState(); spots.open(); },
@@ -307,8 +316,8 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting && film.on) { film.sto
   Object.defineProperties(spots, { n: { get: () => live.length }, notes: { get: () => notes } });
   Object.assign(spots, {
     open() {
-      spots.clear(); notes = true;
-      live = all.map((s, i) => { const o = { ...s, ring: document.createElement("i") }; layer.append(o.ring); if (s.side) { const b = o.label = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.textContent = T.spots[i - 1]; b.dataset.side = s.side; b.addEventListener("click", () => { mine(); hush(); drop(o); s.go(); }); layer.append(b); } return o; });
+      spots.clear(); notes = true; st.sel = photo(); rows();
+      live = all.map((s, i) => { const o = { ...s, ring: document.createElement("i") }; layer.append(o.ring); if (s.side) { const b = o.label = document.createElement("button"); b.type = "button"; b.tabIndex = -1; b.textContent = s.row && small.matches ? T.tapRow : T.spots[i - 1]; b.dataset.side = s.side; b.addEventListener("click", () => { mine(); hush(); drop(o); s.go(); }); layer.append(b); } return o; });
       spots.place();
     },
     clear() { [...live].forEach(drop); notes = false; },
@@ -327,7 +336,7 @@ new IntersectionObserver(([e]) => { if (!e.isIntersecting && film.on) { film.sto
   stage.addEventListener("pointerdown", e => { if (!e.target.closest(".spots")) hush(); }, true);
   stage.addEventListener("click", e => { [...live].filter(s => s.at()?.contains(e.target)).forEach(drop); }, true);
   stage.addEventListener("focusin", e => { if (e.target.closest(".spots")) return; if (e.target === el.input) live.filter(s => s.r === 13).forEach(drop); hush(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") hush(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") hush(); else if (e.key === " " && notes && document.activeElement === document.body && root.getBoundingClientRect().bottom > 120) { e.preventDefault(); mine(); hush(); look(); } });
   addEventListener("resize", () => spots.place()); el.scroll.addEventListener("scroll", hush, { passive: true }); document.fonts?.ready.then(() => spots.place());
 }
 

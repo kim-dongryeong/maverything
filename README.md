@@ -213,6 +213,9 @@ Maverything is meant to stay open while you work:
 - CSV export
 - saved searches
 - recent queries
+- paste a file's path and press Return to open it (1.1.12 and later)
+- find Korean names by initial consonants: `ㅊㄱㅅ` finds 청구서 (1.1.12 and later)
+- menus and settings in English and Korean (1.1.12 and later)
 - global hotkey, default `Option-Space`
 - menu-bar extra
 - light, dark, and system appearance

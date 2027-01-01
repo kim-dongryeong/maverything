@@ -14,7 +14,7 @@ export const pages = [
   ],
   secs: [
     ["Why not just use Spotlight?", "Spotlight is good at finding documents, mail and apps. It leaves out hidden files and many system folders on purpose, so it can’t tell you that a file doesn’t exist. On my Mac it found none of the five files named <code>.zshrc</code>."],
-    ["Where Maverything falls short", "It keeps every file name in memory. I measured about 230 MB with 783,000 files and about 1.1 GB with 4.5 million, while Cling’s maker reports 60 to 100 MB for 1.6 million. It doesn’t show results for badly misspelled names unless you switch to fuzzy search. And its source code is not public, while Cardinal is open source."],
+    ["Where Maverything falls short", "It keeps every file name in memory. I measured about 0.8 GB with 4.6 million files, while Cling’s maker reports 60 to 100 MB for 1.6 million. It doesn’t show results for badly misspelled names unless you switch to fuzzy search. And its source code is not public, while Cardinal is open source."],
     ["What the other apps do differently", "Cling searches your home folder, library, cloud storage and apps for free; the system folders, external drives and the full list are part of the paid version. Cardinal follows Everything’s search syntax closely. Find Any File can ask for your password and then look into other users’ folders. EasyFind has regular expressions and searches comments and tags."],
   ],
   synH: "Your Everything habits still work", synP: "If you already know the Windows program, these do the same thing in Maverything.", synCols: ["Type this", "To find"],
@@ -33,7 +33,7 @@ export const pages = [
   ],
   secs: [
     ["Spotlight로는 안 되나요?", "Spotlight는 문서, 메일, 앱을 잘 찾습니다. 대신 숨겨진 파일과 여러 시스템 폴더를 일부러 뺍니다. 그래서 결과가 없어도 파일이 없다고 믿을 수 없습니다. 제 Mac에는 <code>.zshrc</code>라는 파일이 다섯 개 있는데, Spotlight는 하나도 찾지 못했습니다."],
-    ["Maverything이 부족한 점", "모든 파일 이름을 메모리에 둡니다. 재 보니 파일 78만 개일 때 약 230MB, 450만 개일 때 약 1.1GB였습니다. Cling을 만든 곳은 160만 개에 60~100MB라고 밝힙니다. 철자가 많이 틀린 이름은 퍼지 검색으로 바꿔야 나옵니다. 그리고 Cardinal은 소스 코드를 공개하지만, Maverything은 공개하지 않습니다."],
+    ["Maverything이 부족한 점", "모든 파일 이름을 메모리에 둡니다. 재 보니 파일 460만 개일 때 약 0.8GB였습니다. Cling을 만든 곳은 160만 개에 60~100MB라고 밝힙니다. 철자가 많이 틀린 이름은 퍼지 검색으로 바꿔야 나옵니다. 그리고 Cardinal은 소스 코드를 공개하지만, Maverything은 공개하지 않습니다."],
     ["다른 앱의 특징", "Cling은 홈 폴더, 라이브러리, 클라우드 저장소, 앱을 무료로 검색합니다. 시스템 폴더와 외장 드라이브, 전체 목록은 유료 버전에 들어 있습니다. Cardinal은 Everything의 검색 문법을 충실히 따릅니다. Find Any File은 암호를 입력하면 다른 사용자의 폴더까지 찾습니다. EasyFind는 정규식을 지원하고 설명과 태그도 검색합니다."],
   ],
   synH: "Everything에서 쓰던 방법 그대로", synP: "Windows의 Everything에 익숙하다면, Maverything에서도 이렇게 쓰면 됩니다.", synCols: ["이렇게 입력하면", "이것을 찾습니다"],

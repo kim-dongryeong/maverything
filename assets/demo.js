@@ -69,7 +69,11 @@ const hay = () => { if (!st.path) return st.mcase ? name : low; full = full || n
 const letter = c => c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122 || c >= 128;
 function whole(s, x) { for (let p = s.indexOf(x); p >= 0; p = s.indexOf(x, p + 1)) { const e = p + x.length; if ((!p || !letter(x.charCodeAt(0)) || !letter(s.charCodeAt(p - 1))) && (e === s.length || !letter(x.charCodeAt(x.length - 1)) || !letter(s.charCodeAt(e)))) return true; } return false; }
 function skips(s, x) { let k = 0; for (let i = 0; i < s.length && k < x.length; i++) if (s[i] === x[k]) k++; return k === x.length; }
+// Korean initial consonants, as in the app: ㅊㄱㅅ finds 청구서, 청ㄱ finds it while it is being typed.
+const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", PAIR = { ㄳ: "ㄱㅅ", ㄵ: "ㄴㅈ", ㄶ: "ㄴㅎ", ㄺ: "ㄹㄱ", ㄻ: "ㄹㅁ", ㄼ: "ㄹㅂ", ㄽ: "ㄹㅅ", ㄾ: "ㄹㅌ", ㄿ: "ㄹㅍ", ㅀ: "ㄹㅎ", ㅄ: "ㅂㅅ" }, JAMO = /[ㄱ-ㅎ]/;
+const initials = x => new RegExp([...x.replace(/[ㄱ-ㅎ]/g, c => PAIR[c] || c)].map(c => { const i = CHO.indexOf(c); return i < 0 ? c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : `[${c}${String.fromCharCode(0xac00 + i * 588)}-${String.fromCharCode(0xac00 + i * 588 + 587)}]`; }).join(""), "g");
 function matcher(x) {
+  if (st.mode === "exact" && JAMO.test(x) && !/[*?]/.test(x)) { const r = initials(x); return s => s.search(r) >= 0; }
   if (st.mode === "fuzzy") return s => skips(s, x);
   if (/[*?]/.test(x)) { const g = x.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, ".*").replace(/\?/g, "."), r = new RegExp(st.wild ? "^" + g + "$" : g, "su"); return s => r.test(s); }
   return st.word ? s => whole(s, x) : s => s.includes(x);
@@ -96,7 +100,7 @@ function search() {
   const p = parse(st.q), k = st.type === "all" ? null : st.type === "folders" ? (i => kind[i] === 0) : st.type === "files" ? (i => kind[i] !== 0) : (n => i => kind[i] === n)(TYPES[st.type]);
   const tests = k ? [...p.tests, k] : [...p.tests], src = order(st.key), t0 = performance.now();
   // Adding letters can only remove results, so keep narrowing the last list.
-  const H = hay(), plain = st.mode === "exact" && !st.word, simple = plain && /^[^:|"*?-]*$/.test(st.q), id = [st.key, st.asc, st.type, st.path, st.mcase].join();
+  const H = hay(), plain = st.mode === "exact" && !st.word, simple = plain && /^[^:|"*?ㄱ-ㅎ-]*$/.test(st.q), id = [st.key, st.asc, st.type, st.path, st.mcase].join();
   const words = p.words.map(a => a.map(matcher)); if (p.re) tests.push(i => p.re.test(H[i])); if (p.bad) tests.push(() => false);
   const narrow = simple && last && last.id === id && last.q && st.q.startsWith(last.q), from = narrow ? last.hits : src, back = !narrow && !st.asc;
   let out;
@@ -123,6 +127,7 @@ function hits(i) {
   if (st.re) { const m = st.re.exec(s); if (m) on.fill(1, m.index, m.index + m[0].length); }
   else if (l.length === s.length) for (const m of st.marks) {
     if (!m || /[*?]/.test(m)) continue;
+    if (st.mode === "exact" && JAMO.test(m)) { for (const h of l.matchAll(initials(m))) on.fill(1, h.index, h.index + h[0].length); continue; }
     if (st.mode === "fuzzy" && !l.includes(m, at)) { let from = at; if (!skips(l.slice(at), m)) from = 0; let k = 0, e = from; while (e < l.length && k < m.length) if (l[e++] === m[k]) k++; if (k === m.length) while (k) if (l[--e] === m[k - 1]) { on[e] = 1; k--; } }
     else for (let p = l.indexOf(m); p >= 0; p = l.indexOf(m, p + m.length)) on.fill(1, p, p + m.length);
   }

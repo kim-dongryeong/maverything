@@ -1,6 +1,6 @@
 cask "maverything" do
-  version "1.1.13"
-  sha256 "4c5399307f26fedf7c220bc7f65af43255f867b8af20e3f7b38255176c7f34dd"
+  version "1.1.14"
+  sha256 "83c608cd3db5db792fa3ed844aa7671bf64eb303264ac23d8ee11410875e103e"
 
   url "https://github.com/kim-dongryeong/maverything/releases/download/v#{version}/Maverything-#{version}.dmg"
   name "Maverything"
